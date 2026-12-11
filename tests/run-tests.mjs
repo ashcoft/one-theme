@@ -406,7 +406,7 @@ check("semantic-release configuration", () => {
     assertIncludes(plugins, plugin, ".releaserc.json");
   }
   assertIncludes(rc.plugins[3][1].prepareCmd, "sync-theme-version.mjs", "prepareCmd");
-  assert(pkg.devDependencies && pkg.devDependencies["conventional-changelog-conventionalcommits"], "missing conventionalcommits preset package");
+  assertNotIncludes(plugins, "conventionalcommits", "external preset (bundled angular is used)");
   assertIncludes(read(".github/workflows/release.yml"), "semantic-release", "release workflow");
   assertIncludes(read(".github/workflows/ci.yml"), "run-tests.mjs", "CI workflow");
   assertIncludes(read(".qlty/qlty.toml"), "exclude_patterns", "Qlty config");
