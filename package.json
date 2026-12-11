@@ -13,7 +13,7 @@
     "release": "semantic-release"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
     "@semantic-release/changelog": "^7.0.0",
