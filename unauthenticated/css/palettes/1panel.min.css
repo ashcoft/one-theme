@@ -1,0 +1,40 @@
+/*!
+ * 1Panel Theme palette
+ * Applies the 1Panel blue accent when "1Panel" is selected as the
+ * navigation color in Theme Configuration.
+ *
+ * Licensed under MIT.
+ */
+html[data-theme="1panel"] #sidebar {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(0, 94, 235, 0.16) 0%, rgba(0, 94, 235, 0) 60%),
+    linear-gradient(180deg, #eef4ff 0%, #f7faff 45%, #ffffff 100%) !important;
+  box-shadow: 1px 0 0 #f2f2f2 !important;
+}
+
+html[data-theme="1panel"] #sidebar ul.navigation > li.active:not(.menu-container) > a,
+html[data-theme="1panel"] #sidebar ul.navigation > li.sub_active:not(.menu-container) > a {
+  border-color: #005eeb !important;
+  color: #005eeb !important;
+}
+
+html[data-theme="1panel"] #sidebar ul.navigation > li.active:not(.menu-container) > a::before,
+html[data-theme="1panel"] #sidebar ul.navigation > li.sub_active:not(.menu-container) > a::before {
+  background: #005eeb;
+}
+
+html[data-theme="1panel"] #sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover > i,
+html[data-theme="1panel"] #sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover > .fa,
+html[data-theme="1panel"] #sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover > span {
+  color: #005eeb !important;
+}
+
+html[data-theme="1panel"] .mobile-menu-toggler > .btn-primary,
+html[data-theme="1panel"] .mobile-menu-toggler > .btn-menu-toggler {
+  border-color: #005eeb !important;
+  background-color: #005eeb !important;
+}
+
+html[data-theme="1panel"] .loader-close > .fa:hover {
+  color: #005eeb;
+}
