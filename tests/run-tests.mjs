@@ -60,7 +60,7 @@ function assertNotIncludes(haystack, needle, label) {
 
 function commandExists(cmd) {
   const probe = spawnSync(cmd, ["--version"], { stdio: "ignore" });
-  return probe.status === 0 || probe.status === null;
+  return !probe.error && probe.status === 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -210,10 +210,10 @@ check("1Panel design tokens and motion", () => {
   assertIncludes(css, "prefers-reduced-motion", "accessibility");
   assertIncludes(css, 'html[data-bgs="nightRider"]', "dark mode");
   assertIncludes(css, "body.session_login", "login page");
-  assertIncludes(css, "data-navigation-collapsed", "collapsed navigation");
+  assertNotIncludes(css, 'html[data-navigation-collapsed="1"] #sidebar', "collapsed navigation override");
   assertIncludes(css, "#sidebar ul.navigation > li.active", "sidebar active state");
   assertIncludes(css, ".at1p-panel", "dock panel");
-  return "tokens + motion + dark + login + collapsed";
+  return "tokens + motion + dark + login";
 });
 
 check("no Vuetify reset leaked into the page skin", () => {
@@ -388,17 +388,26 @@ check("semantic-release configuration", () => {
     assertIncludes(plugins, plugin, ".releaserc.json");
   }
   assertIncludes(rc.plugins[3][1].prepareCmd, "sync-theme-version.mjs", "prepareCmd");
+  assert(pkg.devDependencies && pkg.devDependencies["conventional-changelog-conventionalcommits"], "missing conventionalcommits preset package");
   assertIncludes(read(".github/workflows/release.yml"), "semantic-release", "release workflow");
   assertIncludes(read(".github/workflows/ci.yml"), "run-tests.mjs", "CI workflow");
   return "plugins + workflows";
 });
 
+function normalizeVersion(v) {
+  const parts = String(v).split(".");
+  while (parts.length < 3) parts.push("0");
+  return parts.join(".");
+}
+
 check("version sync keeps theme.info and package.json aligned", () => {
   const pkg = JSON.parse(read("package.json"));
   const info = read("theme.info");
   const themeVersion = (info.match(/^version=(.+)$/m) || [])[1].trim();
-  const pkgBase = pkg.version.split(".").slice(0, 2).join(".");
-  assert(themeVersion.startsWith(pkgBase), `theme.info ${themeVersion} does not match package.json ${pkg.version}`);
+  assert(
+    normalizeVersion(themeVersion) === normalizeVersion(pkg.version),
+    `theme.info ${themeVersion} does not match package.json ${pkg.version}`
+  );
   return `theme ${themeVersion} / package ${pkg.version}`;
 });
 

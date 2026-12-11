@@ -347,8 +347,8 @@ sub embed_header
         embed_rounded_content();
 
         embed_background();
-        embed_styles();
         embed_1panel_css();
+        embed_styles();
 
         if ($args[2]) {
             foreach my $js (@theme_bundle_js) {
@@ -410,8 +410,8 @@ sub embed_header
         }
 
         embed_background();
-        embed_styles();
         embed_1panel_css();
+        embed_styles();
 
         if ($args[2]) {
             foreach my $js (@theme_bundle_js) {
@@ -1891,8 +1891,8 @@ sub embed_login_head
     }
 
     embed_background();
-    embed_styles();
     embed_1panel_css();
+    embed_styles();
     embed_overlay_head();
     if (get_env('script_name') =~ /password_change\.cgi$/) {
         print '<script type="application/javascript">';

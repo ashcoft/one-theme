@@ -47,7 +47,7 @@ requests (`.github/workflows/ci.yml`).
 | Recommendation | Why | Enforced by |
 | --- | --- | --- |
 | Light and dark modes both work (`data-bgs="nightRider"`) | Authentic Theme users expect the palette switch | automated: *1Panel design tokens and motion* (dark rule) + visual review |
-| Collapsed navigation still collapses | The 1Panel sidebar width must not fight the toggle | automated: *1Panel design tokens and motion* (collapsed rule) + visual review |
+| Collapsed navigation still collapses | The 1Panel sidebar must not override the toggle reveal | automated: *1Panel design tokens and motion* (no zero-width override) + visual review |
 | Login page is styled | The first screen should match the panel | automated: *1Panel design tokens and motion* (login rule) |
 | `prefers-reduced-motion` is respected | Accessibility for motion-sensitive users | automated: *1Panel design tokens and motion* |
 | No CDN dependency at runtime | Air-gapped servers must still render | automated: *skin and palette are offline-only* |
@@ -69,7 +69,7 @@ requests (`.github/workflows/ci.yml`).
 | No secrets or tokens in tracked theme files | Prevents credential leaks | automated: *no secrets in tracked theme files* |
 | No `debugger` / debug overlays left behind | Debug code must not ship | automated: *Quick Launch uses Shadow DOM isolation* + preview check |
 | Vendored libraries keep their MIT attribution | License compliance | automated: *license attribution* |
-| No remote code execution or `curl | bash` in workflows | CI must stay auditable | review |
+| No remote code execution or `curl \| bash` in workflows | CI must stay auditable | review |
 
 ## 7. Release
 

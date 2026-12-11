@@ -1,43 +1,43 @@
 # Publishing this fork
 
-The working tree is committed and the remotes are already prepared:
+This repository is a fork of `webmin/authentic-theme`. The 1Panel theme lives on
+the `1panel-theme` branch; `master` mirrors upstream.
 
 ```
-origin   https://github.com/ashcoft/authentic-theme.git   (your fork — not created yet)
-upstream https://github.com/webmin/authentic-theme.git    (original)
+origin   https://github.com/ashcoft/one-theme.git
+upstream https://github.com/webmin/authentic-theme.git
 ```
 
-The automation that produced this branch uses a GitHub App token with
-`contents: write` but **without** the `administration: write` permission, so it
-cannot create a repository or a fork. Create the destination once, then push:
+## Push the theme branch
 
-## Option A — fork in the browser / CLI
+Set the destination remote explicitly before pushing:
 
 ```sh
-# with the GitHub CLI, authenticated as ashcoft
-gh repo fork webmin/authentic-theme --clone=false
-
-# from this checkout
-git push -u origin master
+git remote set-url origin https://github.com/ashcoft/one-theme.git
+git push origin 1panel-theme
+git push origin v26.80.0
 ```
 
-## Option B — empty repository
+Do **not** push `master`: it is the upstream baseline. Push the branch that
+contains the theme commits (`1panel-theme`).
 
-1. Create an empty repository named `authentic-theme` (or any name you like)
-   under `https://github.com/ashcoft/`.
-2. Point `origin` at it if you chose a different name:
-   ```sh
-   git remote set-url origin https://github.com/ashcoft/<name>.git
-   ```
-3. Push:
-   ```sh
-   git push -u origin master
-   ```
+## Open the pull request
 
-## After pushing
+**https://github.com/ashcoft/one-theme/compare/master...1panel-theme?expand=1**
 
-* Set the repository description to something like
-  “1Panel-inspired theme for Webmin, forked from Authentic Theme”.
-* Optionally open a pull request against `webmin/authentic-theme` only if you
-  want to upstream the skin. The changes are additive, so a PR is possible,
-  but the 1Panel look is opinionated and may not be accepted upstream.
+## First release baseline
+
+The semantic-release workflow expects a `v26.80.0` baseline tag. It is created in
+this checkout and must be pushed with the branch:
+
+```sh
+git push origin v26.80.0
+```
+
+Without the tag, the first release would start at `1.0.0` instead of the theme's
+current version.
+
+## Upstream
+
+The changes are additive and could be proposed to `webmin/authentic-theme`, but
+the 1Panel look is opinionated and may not be accepted upstream.

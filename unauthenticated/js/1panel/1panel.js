@@ -171,7 +171,10 @@ function navigateTo(href) {
               info: "#4c8ef1"
             }
           }
-        }
+        },
+        stylesheetId: "at1p-vuetify-theme",
+        unimportant: true,
+        utilities: false
       },
       icons: { defaultSet: "mdi" }
     });
@@ -190,7 +193,7 @@ function navigateTo(href) {
       },
       computed: {
         filtered: function () {
-          var q = this.query.trim().toLowerCase();
+          var q = (this.query || "").trim().toLowerCase();
           if (!q) {
             var byHref = {};
             this.modules.forEach(function (m) { byHref[m.href] = m; });
@@ -241,7 +244,18 @@ function navigateTo(href) {
       },
       watch: {
         open: function (v) {
-          if (v) this.refreshModules();
+          var self = this;
+          if (v) {
+            this._prevFocus = document.activeElement;
+            this.refreshModules();
+            Vue.nextTick(function () {
+              var el = self.$refs.search;
+              if (el && el.focus) el.focus({ preventScroll: true });
+            });
+          } else if (this._prevFocus && this._prevFocus.focus) {
+            this._prevFocus.focus({ preventScroll: true });
+            this._prevFocus = null;
+          }
         }
       },
       mounted: function () {
@@ -330,7 +344,12 @@ function navigateTo(href) {
     if (window.MutationObserver) {
       new MutationObserver(function () {
         var isDark = document.documentElement.getAttribute("data-bgs") === "nightRider";
-        vuetify.theme.global.name = isDark ? "at1pDark" : "at1pLight";
+        var name = isDark ? "at1pDark" : "at1pLight";
+        if (vuetify.theme && typeof vuetify.theme.change === "function") {
+          vuetify.theme.change(name);
+        } else {
+          vuetify.theme.global.name = name;
+        }
       }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-bgs"] });
     }
   }
