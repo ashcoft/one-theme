@@ -3,7 +3,7 @@ longdesc=A modern 1Panel-inspired theme for Webmin/Usermin, forked from Authenti
 bootstrap=3
 spa=1
 nomodcall=xnavigation=1
-version=26.80
+version=26.80.1
 mversion=0
 bversion=0
 webmin=1
