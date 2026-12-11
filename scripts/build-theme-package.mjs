@@ -98,8 +98,9 @@ try {
     }
   });
 
-  execFileSync("tar", ["-czf", archive, "-C", stageRoot, themeName], {
-    stdio: "inherit"
+  execFileSync(TAR, ["-czf", archive, "-C", stageRoot, themeName], {
+    stdio: "inherit",
+    env: SAFE_ENV
   });
 } finally {
   fs.rmSync(stageRoot, { recursive: true, force: true });
