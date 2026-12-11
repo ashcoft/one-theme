@@ -1,5 +1,7 @@
 # Release notes
 
+## [26.80.4](https://github.com/ashcoft/one-theme/compare/v26.80.3...v26.80.4) (2026-12-11)
+
 ## [26.80.3](https://github.com/ashcoft/one-theme/compare/v26.80.2...v26.80.3) (2026-12-11)
 
 ## [26.80.2](https://github.com/ashcoft/one-theme/compare/v26.80.1...v26.80.2) (2026-12-11)
