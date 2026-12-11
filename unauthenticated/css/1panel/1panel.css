@@ -247,6 +247,8 @@ a:focus {
     box-shadow var(--p-dur) var(--p-ease),
     background-color var(--p-dur) var(--p-ease),
     border-color var(--p-dur) var(--p-ease);
+
+  animation: at1p-menu-in 0.36s var(--p-ease) both;
 }
 
 #sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a > i,
@@ -428,6 +430,7 @@ a:focus {
 #content .table > tbody > tr > th {
   border-color: var(--p-border) !important;
   vertical-align: middle;
+  padding: 10px 12px !important;
 }
 
 #content .table > tbody > tr:hover,
@@ -435,10 +438,6 @@ a:focus {
   background: var(--p-primary-9) !important;
 }
 
-#content .table > tbody > tr > td,
-#content .table > tbody > tr > th {
-  padding: 10px 12px !important;
-}
 
 /* ==========================================================================
    6. Forms & inputs
@@ -785,9 +784,6 @@ input[type="radio"] {
 }
 
 /* Staggered entrance for the first-level menu cards */
-#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a {
-  animation: at1p-menu-in 0.36s var(--p-ease) both;
-}
 
 #sidebar ul.navigation > li:nth-child(1) > a { animation-delay: 0.01s; }
 #sidebar ul.navigation > li:nth-child(2) > a { animation-delay: 0.02s; }

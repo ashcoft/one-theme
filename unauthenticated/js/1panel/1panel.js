@@ -46,43 +46,56 @@
   /* Module catalogue, harvested from the rendered sidebar               */
   /* ------------------------------------------------------------------ */
 
-  function collectModules() {
-    var seen = Object.create(null);
-    var out = [];
-    var links = document.querySelectorAll("#sidebar ul.navigation a[href]");
-    Array.prototype.forEach.call(links, function (a) {
-      var href = a.getAttribute("href") || "";
-      if (!href || href === "#" || /^javascript:/i.test(href)) return;
-      if (a.hasAttribute("data-has-sub-link")) return;
-      var span = a.querySelector("span");
-      var name = (span ? span.textContent : a.textContent || "").trim();
-      if (!name) return;
-      var iconEl = a.querySelector("i");
-      var icon = "mdi-application-outline";
-      if (iconEl) {
-        var cls = iconEl.className || "";
-        if (/fa-terminal/.test(cls)) icon = "mdi-console";
-        else if (/fa-folder|file-manager/.test(cls)) icon = "mdi-folder-outline";
-        else if (/fa-server/.test(cls)) icon = "mdi-server";
-        else if (/fa-user|users/.test(cls)) icon = "mdi-account-group-outline";
-        else if (/fa-cog|settings/.test(cls)) icon = "mdi-cog-outline";
-        else if (/fa-database/.test(cls)) icon = "mdi-database-outline";
-        else if (/fa-line-chart|area-chart/.test(cls)) icon = "mdi-chart-line";
-        else if (/fa-network|globe/.test(cls)) icon = "mdi-earth";
-        else if (/fa-shield|lock|key/.test(cls)) icon = "mdi-shield-lock-outline";
-        else if (/fa-clock/.test(cls)) icon = "mdi-clock-outline";
-        else if (/fa-hdd|disk/.test(cls)) icon = "mdi-harddisk";
-        else if (/fa-update|cloud/.test(cls)) icon = "mdi-cloud-download-outline";
-      }
-      var key = href + "::" + name;
-      if (seen[key]) return;
-      seen[key] = 1;
-      out.push({ name: name, href: href, icon: icon });
-    });
-    return out;
-  }
+  var ICON_RULES = [
+  [/fa-terminal/, "mdi-console"],
+  [/fa-folder|file-manager/, "mdi-folder-outline"],
+  [/fa-server/, "mdi-server"],
+  [/fa-user|users/, "mdi-account-group-outline"],
+  [/fa-cog|settings/, "mdi-cog-outline"],
+  [/fa-database/, "mdi-database-outline"],
+  [/fa-line-chart|area-chart/, "mdi-chart-line"],
+  [/fa-network|globe/, "mdi-earth"],
+  [/fa-shield|lock|key/, "mdi-shield-lock-outline"],
+  [/fa-clock/, "mdi-clock-outline"],
+  [/fa-hdd|disk/, "mdi-harddisk"],
+  [/fa-update|cloud/, "mdi-cloud-download-outline"]
+];
 
-  function navigateTo(href) {
+function iconFor(el) {
+  if (!el) return "mdi-application-outline";
+  var cls = el.className || "";
+  for (var i = 0; i < ICON_RULES.length; i++) {
+    if (ICON_RULES[i][0].test(cls)) return ICON_RULES[i][1];
+  }
+  return "mdi-application-outline";
+}
+
+function moduleFromLink(a) {
+  var href = a.getAttribute("href") || "";
+  if (!href || href === "#" || /^javascript:/i.test(href)) return null;
+  if (a.hasAttribute("data-has-sub-link")) return null;
+  var span = a.querySelector("span");
+  var name = (span ? span.textContent : a.textContent || "").trim();
+  if (!name) return null;
+  return { name: name, href: href, icon: iconFor(a.querySelector("i")) };
+}
+
+function collectModules() {
+  var seen = Object.create(null);
+  var out = [];
+  var links = document.querySelectorAll("#sidebar ul.navigation a[href]");
+  Array.prototype.forEach.call(links, function (a) {
+    var mod = moduleFromLink(a);
+    if (!mod) return;
+    var key = mod.href + "::" + mod.name;
+    if (seen[key]) return;
+    seen[key] = 1;
+    out.push(mod);
+  });
+  return out;
+}
+
+function navigateTo(href) {
     var target = null;
     var anchors = document.querySelectorAll("#sidebar ul.navigation a[href]");
     Array.prototype.forEach.call(anchors, function (a) {
