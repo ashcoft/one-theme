@@ -91,6 +91,7 @@ const required = [
   ".releaserc.json",
   "RELEASE_NOTES.md",
   "scripts/sync-theme-version.mjs",
+  "scripts/build-theme-package.mjs",
   ".github/workflows/ci.yml",
   ".github/workflows/release.yml"
 ];
@@ -129,6 +130,7 @@ check("JavaScript syntax", () => {
   const files = [
     "unauthenticated/js/1panel/1panel.js",
     "scripts/sync-theme-version.mjs",
+  "scripts/build-theme-package.mjs",
     "tests/run-tests.mjs"
   ];
   for (const f of files) {
@@ -406,6 +408,9 @@ check("semantic-release configuration", () => {
     assertIncludes(plugins, plugin, ".releaserc.json");
   }
   assertIncludes(rc.plugins[3][1].prepareCmd, "sync-theme-version.mjs", "prepareCmd");
+  assertIncludes(rc.plugins[3][1].prepareCmd, "build-theme-package.mjs", "prepareCmd");
+  assertIncludes(plugins, "dist/authentic-theme-*.wbt.gz*", "release assets");
+  assertIncludes(read(".github/workflows/release.yml"), "GPG_PRIVATE_KEY", "signing secret");
   assertNotIncludes(plugins, "conventionalcommits", "external preset (bundled angular is used)");
   assertIncludes(read(".github/workflows/release.yml"), "semantic-release", "release workflow");
   assertIncludes(read(".github/workflows/ci.yml"), "run-tests.mjs", "CI workflow");
@@ -428,6 +433,29 @@ check("version sync keeps theme.info and package.json aligned", () => {
     `theme.info ${themeVersion} does not match package.json ${pkg.version}`
   );
   return `theme ${themeVersion} / package ${pkg.version}`;
+});
+
+check("Webmin theme package builds with expected contents", () => {
+  if (!commandExists("tar")) return "skipped (tar not installed)";
+  const outDir = path.join(root, "dist");
+  fs.rmSync(outDir, { recursive: true, force: true });
+  const build = spawnSync(process.execPath, ["scripts/build-theme-package.mjs", "0.0.0-test"], {
+    cwd: root,
+    encoding: "utf8"
+  });
+  assert(build.status === 0, `${build.stdout || ""}\n${build.stderr || ""}`.trim());
+  const archive = path.join(outDir, "authentic-theme-0.0.0-test.wbt.gz");
+  assert(fs.existsSync(archive), "archive was not created");
+  const list = spawnSync("tar", ["tzf", archive], { encoding: "utf8" });
+  assert(list.status === 0, (list.stderr || "").trim());
+  assertIncludes(list.stdout, "authentic-theme/theme.info", "archive");
+  assertIncludes(list.stdout, "authentic-theme/authentic-init.pl", "archive");
+  assertIncludes(list.stdout, "authentic-theme/unauthenticated/css/1panel/1panel.css", "archive");
+  assertNotIncludes(list.stdout, "authentic-theme/.git/", "archive");
+  assertNotIncludes(list.stdout, "authentic-theme/tests/", "archive");
+  assertNotIncludes(list.stdout, "authentic-theme/package.json", "archive");
+  fs.rmSync(outDir, { recursive: true, force: true });
+  return "theme.info + skin + Perl entrypoint";
 });
 
 /* ------------------------------------------------------------------ */

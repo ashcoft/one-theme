@@ -69,7 +69,7 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "node scripts/sync-theme-version.mjs ${nextRelease.version}"
+        "prepareCmd": "node scripts/sync-theme-version.mjs ${nextRelease.version} && node scripts/build-theme-package.mjs ${nextRelease.version}"
       }
     ],
     [
@@ -83,6 +83,16 @@
         "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
       }
     ],
-    "@semantic-release/github"
+    [
+      "@semantic-release/github",
+      {
+        "assets": [
+          {
+            "path": "dist/authentic-theme-*.wbt.gz*",
+            "label": "Webmin theme package"
+          }
+        ]
+      }
+    ]
   ]
 }

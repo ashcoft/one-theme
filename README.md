@@ -71,6 +71,13 @@ Releases are automated with [semantic-release](https://github.com/semantic-relea
 * **Release** — `.github/workflows/release.yml` runs semantic-release, regenerates `RELEASE_NOTES.md`, updates `theme.info` and `package.json` via `scripts/sync-theme-version.mjs`, and creates a GitHub release.
 * Use Conventional Commits (`feat:`, `fix:`, `chore:`, …). A baseline tag `v26.80.0` is already in place.
 
+Each release attaches a Webmin theme package:
+
+* `authentic-theme-<version>.wbt.gz` — install via **Webmin Configuration → Webmin Themes → Install theme**.
+* `authentic-theme-<version>.wbt.gz-sig.asc` — optional PGP signature.
+
+Build the package locally with `npm run build:package`. Signing is enabled by adding a `GPG_PRIVATE_KEY` repository secret (ASCII-armored private key) and, if needed, `GPG_PASSPHRASE`.
+
 ## About
 **Authentic Theme** is modern, ultrafast single-page application for [Webmin/](https://github.com/webmin/webmin)[Usermin](https://github.com/webmin/usermin) that is made with _love_. Managing servers, operating systems and applications has never been so easy.
 

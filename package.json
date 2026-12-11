@@ -10,7 +10,8 @@
   "scripts": {
     "test": "node tests/run-tests.mjs",
     "sync-version": "node scripts/sync-theme-version.mjs",
-    "release": "semantic-release"
+    "release": "semantic-release",
+    "build:package": "node scripts/build-theme-package.mjs"
   },
   "engines": {
     "node": ">=22"

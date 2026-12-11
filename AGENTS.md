@@ -61,6 +61,15 @@ Semantic-release runs on `master` via `.github/workflows/release.yml`.
   the theme's current version.
 * The release workflow needs `contents: write` (set in the workflow) and uses
   the default `GITHUB_TOKEN`.
+* `scripts/build-theme-package.mjs` builds
+  `dist/authentic-theme-<version>.wbt.gz` with a top-level `authentic-theme/`
+  directory and excludes dev files (`tests`, `preview`, `docs`, `scripts`,
+  `package.json`, `.github`, …).
+* `@semantic-release/github` uploads `dist/authentic-theme-*.wbt.gz*`.
+* Signing is optional: set `GPG_PRIVATE_KEY` (ASCII-armored private key) and,
+  if needed, `GPG_PASSPHRASE`. The signature is written as
+  `<package>-sig.asc`.
+* `dist/` is gitignored and never committed.
 
 Use Conventional Commit messages (`feat:`, `fix:`, `chore:`, …) for meaningful
 release notes; any untyped commit still produces a patch release.
