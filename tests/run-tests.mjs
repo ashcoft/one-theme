@@ -454,6 +454,9 @@ check("Webmin theme package builds with expected contents", () => {
   assertNotIncludes(list.stdout, "authentic-theme/.git/", "archive");
   assertNotIncludes(list.stdout, "authentic-theme/tests/", "archive");
   assertNotIncludes(list.stdout, "authentic-theme/package.json", "archive");
+  const verbose = spawnSync("tar", ["tvzf", archive], { encoding: "utf8" });
+  const worker = verbose.stdout.split("\n").find((l) => l.includes("authentic-theme/service-worker.js"));
+  assert(worker && !worker.trim().startsWith("l"), "service-worker.js must be a regular file, not a symlink");
   fs.rmSync(outDir, { recursive: true, force: true });
   return "theme.info + skin + Perl entrypoint";
 });

@@ -1295,3 +1295,43 @@ html[data-bgs="nightRider"] .at1p-panel {
 #sidebar ul.sub > li > a:before {
   display: none !important;
 }
+
+/* Webmin / Dashboard switch at the top of the sidebar */
+#sidebar .switch-mins {
+  background-color: var(--p-surface) !important;
+  color: var(--p-text-regular) !important;
+  border-bottom: 1px solid var(--p-border) !important;
+  box-shadow: var(--p-shadow) !important;
+}
+
+#sidebar .switch-mins label {
+  color: var(--p-text-regular) !important;
+  opacity: 1 !important;
+  border-bottom-color: transparent !important;
+}
+
+#sidebar .switch-mins label[for="open_dashboard"],
+#sidebar .switch-mins label[for="open_dashboard"] > i,
+#sidebar .switch-mins label[for="open_dashboard"] > span {
+  opacity: 1 !important;
+}
+
+#sidebar .switch-mins input:checked + label {
+  color: var(--p-primary) !important;
+  background-color: rgba(0, 94, 235, 0.08) !important;
+  border-bottom-color: var(--p-primary) !important;
+}
+
+#sidebar .switch-mins input:checked + label > i,
+#sidebar .switch-mins input:checked + label > span {
+  color: var(--p-primary) !important;
+  opacity: 1 !important;
+}
+
+#sidebar .switch-mins a {
+  background-color: transparent !important;
+}
+
+#sidebar .switch-mins label i.wbm-webmin {
+  color: var(--p-primary) !important;
+}

@@ -32,10 +32,12 @@ if (!version) {
 }
 
 const distDir = path.join(root, "dist");
-const stageRoot = fs.mkdtempSync(path.join(os.tmpdir(), "authentic-theme-"));
-const themeDir = path.join(stageRoot, "authentic-theme");
+const themeName = process.env.THEME_PACKAGE_DIR || "authentic-theme";
+const packageName = process.env.THEME_PACKAGE_NAME || "authentic-theme";
+const stageRoot = fs.mkdtempSync(path.join(os.tmpdir(), `${packageName}-`));
+const themeDir = path.join(stageRoot, themeName);
 fs.mkdirSync(distDir, { recursive: true });
-const archive = path.join(distDir, `authentic-theme-${version}.wbt.gz`);
+const archive = path.join(distDir, `${packageName}-${version}.wbt.gz`);
 const signature = `${archive}-sig.asc`;
 
 // Development-only files that must not ship in the Webmin theme package.
@@ -67,6 +69,7 @@ fs.mkdirSync(themeDir, { recursive: true });
 try {
   fs.cpSync(root, themeDir, {
     recursive: true,
+    dereference: true,
     filter: (src) => {
       const rel = path.relative(root, src);
       if (!rel) return true;
@@ -75,7 +78,7 @@ try {
     }
   });
 
-  execFileSync("tar", ["-czf", archive, "-C", stageRoot, "authentic-theme"], {
+  execFileSync("tar", ["-czf", archive, "-C", stageRoot, themeName], {
     stdio: "inherit"
   });
 } finally {
