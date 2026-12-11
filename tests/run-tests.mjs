@@ -409,6 +409,7 @@ check("semantic-release configuration", () => {
   assert(pkg.devDependencies && pkg.devDependencies["conventional-changelog-conventionalcommits"], "missing conventionalcommits preset package");
   assertIncludes(read(".github/workflows/release.yml"), "semantic-release", "release workflow");
   assertIncludes(read(".github/workflows/ci.yml"), "run-tests.mjs", "CI workflow");
+  assertIncludes(read(".qlty/qlty.toml"), "exclude_patterns", "Qlty config");
   return "plugins + workflows";
 });
 

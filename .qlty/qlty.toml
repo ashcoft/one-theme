@@ -1,0 +1,20 @@
+# Qlty configuration
+# Third-party/minified runtime bundles, generated screenshots and the static
+# preview are not application source. Exclude them so Qlty reviews the theme
+# code and tests only.
+config_version = "0"
+
+exclude_patterns = [
+  "unauthenticated/js/1panel/vue.global.prod.js",
+  "unauthenticated/js/1panel/vuetify.min.js",
+  "unauthenticated/css/1panel/vuetify.min.css",
+  "unauthenticated/css/1panel/mdi.css",
+  "unauthenticated/css/bundle.min.css",
+  "unauthenticated/js/bundle.min.js",
+  "unauthenticated/css/1panel/fonts/**",
+  "docs/**",
+  "preview/**",
+  "CHANGELOG.md",
+  "**/*.min.js",
+  "**/*.min.css"
+]
