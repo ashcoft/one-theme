@@ -83,6 +83,7 @@ const required = [
   "unauthenticated/js/1panel/vue.global.prod.js",
   "unauthenticated/js/1panel/vuetify.min.js",
   "preview/index.html",
+  "preview/preview.js",
   "docs/preview-light.png",
   "docs/preview-quick-launch.png",
   "docs/preview-dark.png",
@@ -312,6 +313,9 @@ check("preview loads real theme CSS and assets resolve", () => {
   assertIncludes(html, "../unauthenticated/css/1panel/1panel.css", "preview");
   assertNotIncludes(html, "vuetify.min.css", "preview (must stay in Shadow DOM)");
   assertNotIncludes(html, "setTimeout(function(){", "preview (debug leftover)");
+  assert(exists("preview/preview.js"), "preview/preview.js is missing");
+  assert(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), "preview has an inline <script>");
+  assert(!/\son[a-z]+=/i.test(html), "preview has inline event handlers");
 
   const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
     .map((m) => m[1])
@@ -353,6 +357,7 @@ check("no secrets in tracked theme files", () => {
     "authentic-init.pl",
     "tconfig-lib.pl",
     "preview/index.html",
+  "preview/preview.js",
     "package.json",
     ".releaserc.json",
     ".github/workflows/ci.yml",

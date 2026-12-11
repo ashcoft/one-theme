@@ -151,7 +151,7 @@
   <aside id="sidebar" class="hidden-xs">
     <ul class="navigation">
       <li class="menu-container search-form-container new-layout">
-        <form id="webmin_search_form" onsubmit="return false;">
+        <form id="webmin_search_form">
           <div class="form-group">
             <input type="text" class="form-control sidebar-search" placeholder="Search modules…" aria-label="Search modules">
             <i class="fa fa-search"></i>
@@ -197,7 +197,7 @@
                 <a href="#">Theme Configuration</a><br>
               </div>
               <div data-header-right id="headln2r" class="col-sm-4" style="text-align:right;">
-                <button class="btn btn-default btn-sm" onclick="document.documentElement.setAttribute('data-bgs', document.documentElement.getAttribute('data-bgs') === 'nightRider' ? 'gainsboro' : 'nightRider');">
+                <button type="button" id="preview-toggle-dark" class="btn btn-default btn-sm">
                   <i class="fa fa-adjust"></i> Toggle dark
                 </button>
               </div>
@@ -285,18 +285,7 @@
     </div>
   </div>
 
-  <script>
-  document.querySelectorAll('#sidebar li.has-sub > a[data-has-sub-link]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var li = a.parentElement;
-      var sub = li.querySelector('ul.sub');
-      var isOpen = sub.style.display !== 'none';
-      sub.style.display = isOpen ? 'none' : 'block';
-      li.classList.toggle('active', !isOpen);
-    });
-  });
-  </script>
+  <script src="preview.js"></script>
   <script src="../unauthenticated/js/1panel/vue.global.prod.js"></script>
   <script src="../unauthenticated/js/1panel/vuetify.min.js"></script>
   <script src="../unauthenticated/js/1panel/1panel.js"></script>
