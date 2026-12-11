@@ -1328,9 +1328,6 @@ html[data-bgs="nightRider"] .at1p-panel {
   opacity: 1 !important;
 }
 
-#sidebar .switch-mins a {
-  background-color: transparent !important;
-}
 
 #sidebar .switch-mins label i.wbm-webmin {
   color: var(--p-primary) !important;
