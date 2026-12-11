@@ -7,6 +7,7 @@ on:
 
 jobs:
   build:
+    if: github.repository == 'webmin/authentic-theme'
     uses: webmin/webmin-ci-cd/.github/workflows/master-workflow.yml@main
     with:
       build-type: package

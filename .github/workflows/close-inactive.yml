@@ -12,4 +12,5 @@ permissions:
 
 jobs:
   close-inactive:
+    if: github.repository == 'webmin/authentic-theme'
     uses: webmin/webmin-ci-cd/.github/workflows/close-inactive.yml@main
