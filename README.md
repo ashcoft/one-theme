@@ -7,6 +7,56 @@
 * [Donate![](https://authentic-theme.com/media/icons/heart-23x15.png)](https://github.com/webmin/authentic-theme#donate)
 * [License](#license)
 
+## 1Panel Theme
+
+This fork of **Authentic Theme** re-skins Webmin/Usermin with the visual language of [1Panel](https://github.com/1Panel-dev/1Panel): a blue accent (`#005eeb`), a light "card menu" sidebar, white content cards with 12px radii, soft blue-tinted shadows and gentle motion. A **Vue 3 + Vuetify 3 Quick Launch** palette is layered on top as a progressive enhancement.
+
+| Light | Quick Launch | Dark |
+| --- | --- | --- |
+| ![Light dashboard](docs/preview-light.png) | ![Quick Launch](docs/preview-quick-launch.png) | ![Dark dashboard](docs/preview-dark.png) |
+
+### What is new
+
+* **1Panel skin** — `unauthenticated/css/1panel/1panel.css`
+  * blue primary palette, `#f4f4f4` workspace, white cards and `#f2f2f2` borders
+  * card-style sidebar items with a blue active bar (the 1Panel signature)
+  * restyled tables, forms, buttons, tabs, dropdowns, modals, tooltips and scrollbars
+  * staggered menu entrance, page fade/slide-in, hover lift, button ripple and skeleton shimmer
+  * full dark mode driven by Authentic Theme's `data-bgs="nightRider"` switch
+  * login page restyle with a soft blue gradient and glass card
+* **Quick Launch palette** — `unauthenticated/js/1panel/1panel.js`
+  * Vue 3 + Vuetify 3 command palette, opened with the floating button or `Ctrl/⌘ + K`
+  * searches every module rendered in the sidebar, keeps recent modules in `localStorage`
+  * quick-action chips, live clock, ripple and expand transitions
+  * rendered inside a **Shadow DOM** so Vuetify's global CSS reset cannot disturb Webmin's Bootstrap layout
+* **1Panel palette entry** — `unauthenticated/css/palettes/1panel.min.css` (selectable as "1Panel (Blue)" in Theme Configuration)
+
+Vendored runtime assets live next to the skin: Vue `3.5.13`, Vuetify `3.7.6` and Material Design Icons `7.4.47`. No CDN access is required at runtime.
+
+### Install
+
+1. Copy this repository into a Webmin theme directory, for example:
+   ```sh
+   sudo cp -a . /usr/libexec/webmin/authentic-theme
+   ```
+2. In Webmin open **Webmin Configuration → Webmin Themes**, select **1Panel Theme**, and save.
+3. Optionally set **Navigation color** to **1Panel (Blue)** in **Theme Configuration** (`tconfig.cgi`).
+
+### Preview without Webmin
+
+A static preview that reuses the real Authentic Theme bundle is included:
+
+```sh
+python3 -m http.server 12000
+# then open http://localhost:12000/preview/
+```
+
+### How the skin is wired
+
+`authentic-init.pl` loads `unauthenticated/css/1panel/1panel.css` for every full page (see `embed_1panel_css`) and adds Vue/Vuetify plus `1panel.js` with `defer` (see `embed_1panel_js`). The `1panel` navigation colour is registered in `authentic-init.pl` and `tconfig-lib.pl`.
+
+> The upstream theme is unchanged apart from these additive hooks, so Authentic Theme updates can be merged as usual.
+
 ## About
 **Authentic Theme** is modern, ultrafast single-page application for [Webmin/](https://github.com/webmin/webmin)[Usermin](https://github.com/webmin/usermin) that is made with _love_. Managing servers, operating systems and applications has never been so easy.
 

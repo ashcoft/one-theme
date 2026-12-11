@@ -88,7 +88,8 @@ sub get_theme_color
                         'red'    => '#7e2b27', # '#9a3531',
                         'maroon' => '#6f233e', # '#862b4c',
                         'grey'   => '#2f3336', # '#343c42',
-                        'white'  => '#555555');# '#ffffff'
+                        'white'  => '#555555', # '#ffffff'
+                        '1panel' => '#0049bd');
 
     my $color = $theme_config{'settings_navigation_color'};
     return $theme_colors{$color};
@@ -347,6 +348,7 @@ sub embed_header
 
         embed_background();
         embed_styles();
+    embed_1panel_css();
 
         if ($args[2]) {
             foreach my $js (@theme_bundle_js) {
@@ -409,6 +411,7 @@ sub embed_header
 
         embed_background();
         embed_styles();
+    embed_1panel_css();
 
         if ($args[2]) {
             foreach my $js (@theme_bundle_js) {
@@ -433,6 +436,7 @@ sub embed_header
 
     }
     embed_js_scripts();
+    embed_1panel_js();
 
     # Head theme overlay
     embed_overlay_head();
@@ -543,6 +547,29 @@ sub embed_styles
           trim(encode_base64(read_file_contents($css))) . '" rel="stylesheet">' . "\n";
     }
 
+}
+
+sub embed_1panel_css
+{
+    my $version = theme_version('timestamped');
+
+    # Only the page skin is loaded into the document. Vuetify's CSS ships
+    # inside the Quick Launch Shadow DOM (see js/1panel/1panel.js) so its
+    # global reset cannot disturb Webmin's Bootstrap layout.
+    print ' <link type="text/css" href="' . $theme_webprefix .
+      '/unauthenticated/css/1panel/1panel.css?' . $version .
+      '" rel="stylesheet" data-1panel>' . "\n";
+}
+
+sub embed_1panel_js
+{
+    my $version = theme_version('timestamped');
+    print ' <script type="application/javascript" defer src="' . $theme_webprefix .
+      '/unauthenticated/js/1panel/vue.global.prod.js?' . $version . '"></script>' . "\n";
+    print ' <script type="application/javascript" defer src="' . $theme_webprefix .
+      '/unauthenticated/js/1panel/vuetify.min.js?' . $version . '"></script>' . "\n";
+    print ' <script type="application/javascript" defer src="' . $theme_webprefix .
+      '/unauthenticated/js/1panel/1panel.js?' . $version . '"></script>' . "\n";
 }
 
 sub embed_background
@@ -1865,6 +1892,7 @@ sub embed_login_head
 
     embed_background();
     embed_styles();
+    embed_1panel_css();
     embed_overlay_head();
     if (get_env('script_name') =~ /password_change\.cgi$/) {
         print '<script type="application/javascript">';

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-bgs="gainsboro" data-theme="1panel" data-default-theme="1panel" data-navigation="1" data-webprefix="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1Panel Theme for Webmin — Preview</title>
+
+  <!-- Real Authentic Theme base styles (Bootstrap + Font Awesome + theme) -->
+  <link rel="stylesheet" href="../unauthenticated/css/bundle.min.css">
+
+  <!-- 1Panel page skin. Vuetify's CSS is isolated inside the dock's Shadow DOM. -->
+  <link rel="stylesheet" href="../unauthenticated/css/1panel/1panel.css">
+
+  <style>
+    /* Demo-only flourishes; the theme itself lives in 1panel.css */
+    body { background: var(--p-bg); }
+    /* Authentic Theme reveals the container from its JS bundle; force it on for the static preview. */
+    body .container-fluid { opacity: 1 !important; pointer-events: auto !important; }
+
+    .pv-wrap { max-width: 1280px; margin: 0 auto; }
+
+    .pv-hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      border-radius: var(--p-radius-lg);
+      color: #fff;
+      background:
+        radial-gradient(120% 160% at 100% 0%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(120deg, #005eeb 0%, #196eed 55%, #4c8ef1 100%);
+      box-shadow: 0 18px 40px rgba(0, 94, 235, 0.28);
+      animation: at1p-page-in 0.5s var(--p-ease) both;
+    }
+    .pv-hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      animation: at1p-float 7s ease-in-out infinite;
+    }
+    @keyframes at1p-float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(14px) scale(1.06); }
+    }
+    .pv-hero h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; }
+    .pv-hero p { margin: 0; opacity: 0.9; font-size: 13.5px; }
+    .pv-hero .pv-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    }
+    .pv-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #7dffb2;
+      box-shadow: 0 0 0 4px rgba(125, 255, 178, 0.25);
+      animation: at1p-blink 1.8s ease-in-out infinite;
+    }
+    @keyframes at1p-blink { 50% { opacity: 0.35; } }
+
+    .pv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .pv-stat {
+      position: relative;
+      padding: 18px 18px 16px;
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      border-radius: var(--p-radius-lg);
+      box-shadow: var(--p-shadow-card);
+      transition: transform 0.24s var(--p-ease), box-shadow 0.24s var(--p-ease);
+      animation: at1p-page-in 0.5s var(--p-ease) both;
+    }
+    .pv-stat:hover { transform: translateY(-3px); box-shadow: var(--p-shadow-hover); }
+    .pv-stat .top { display: flex; align-items: center; justify-content: space-between; }
+    .pv-stat .label { font-size: 12.5px; color: var(--p-text-secondary); font-weight: 500; }
+    .pv-stat .icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--p-primary-9); color: var(--p-primary); font-size: 17px;
+    }
+    .pv-stat .value { margin-top: 10px; font-size: 26px; font-weight: 700; color: var(--p-text); }
+    .pv-stat .value small { font-size: 13px; font-weight: 500; color: var(--p-text-secondary); }
+    .pv-bar { margin-top: 12px; height: 6px; border-radius: 6px; background: var(--p-border); overflow: hidden; }
+    .pv-bar > i {
+      display: block; height: 100%; border-radius: 6px;
+      background: linear-gradient(90deg, #196eed, #4c8ef1);
+      transform-origin: left; animation: at1p-grow 1s var(--p-ease) both;
+    }
+    .pv-bar.warn > i { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .pv-bar.ok > i { background: linear-gradient(90deg, #16a34a, #22c55e); }
+    @keyframes at1p-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .pv-two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: start; }
+
+    .pv-card {
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      border-radius: var(--p-radius-lg);
+      box-shadow: var(--p-shadow-card);
+      overflow: hidden;
+      animation: at1p-page-in 0.55s var(--p-ease) both;
+    }
+    .pv-card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 18px; border-bottom: 1px solid var(--p-border);
+    }
+    .pv-card-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--p-text); }
+    .pv-card-head .sub { font-size: 12px; color: var(--p-text-secondary); }
+    .pv-card-body { padding: 6px 0; }
+
+    .pv-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px; }
+    .pv-action {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 16px 8px; border-radius: 12px; cursor: pointer;
+      background: var(--p-bg-soft); border: 1px solid transparent;
+      color: var(--p-text-regular); font-size: 12.5px; font-weight: 600;
+      transition: all 0.2s var(--p-ease);
+    }
+    .pv-action i { font-size: 19px; color: var(--p-primary); }
+    .pv-action:hover { background: #fff; border-color: var(--p-primary-7); color: var(--p-primary); transform: translateY(-2px); box-shadow: var(--p-shadow); }
+
+    .pv-activity { list-style: none; margin: 0; padding: 8px 16px 16px; }
+    .pv-activity li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--p-border); }
+    .pv-activity li:last-child { border-bottom: 0; }
+    .pv-activity .av { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: var(--p-primary-9); color: var(--p-primary); flex: 0 0 auto; }
+    .pv-activity .t { font-size: 12.5px; color: var(--p-text); font-weight: 500; }
+    .pv-activity .s { font-size: 11.5px; color: var(--p-text-secondary); }
+
+    @media (max-width: 992px) { .pv-grid { grid-template-columns: repeat(2, 1fr); } .pv-two { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .pv-grid { grid-template-columns: 1fr; } .pv-hero { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body data-uri="/" data-initial-load="1">
+
+  <!-- mobile menu toggle (Authentic Theme markup) -->
+  <div class="mobile-menu-toggler" style="position: fixed;">
+    <button aria-label="Toggle navigation" type="button" class="btn btn-primary btn-menu-toggler">
+      <i class="fa fa-fw fa-lg fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- sidebar (Authentic Theme markup) -->
+  <aside id="sidebar" class="hidden-xs">
+    <ul class="navigation">
+      <li class="menu-container search-form-container new-layout">
+        <form id="webmin_search_form" onsubmit="return false;">
+          <div class="form-group">
+            <input type="text" class="form-control sidebar-search" placeholder="Search modules…">
+            <i class="fa fa-search"></i>
+          </div>
+        </form>
+      </li>
+      <li class="active"><a href="/"><i class="fa fa-fw fa-home"></i> <span>Dashboard</span></a></li>
+      <li><a href="/system-status/"><i class="fa fa-fw fa-area-chart"></i> <span>System Status</span></a></li>
+      <li><a href="/xterm/"><i class="fa fa-fw fa-terminal"></i> <span>Terminal</span></a></li>
+      <li><a href="/filemin/"><i class="fa fa-fw fa-file-manager"></i> <span>File Manager</span></a></li>
+      <li><a href="/init/"><i class="fa fa-fw fa-cogs"></i> <span>Bootup and Shutdown</span></a></li>
+      <li><a href="/net/"><i class="fa fa-fw fa-globe"></i> <span>Network</span></a></li>
+      <li><a href="/useradmin/"><i class="fa fa-fw fa-users"></i> <span>Users and Groups</span></a></li>
+      <li><a href="/package-updates/"><i class="fa fa-fw fa-download"></i> <span>Package Updates</span></a></li>
+      <li><a href="/mysql/"><i class="fa fa-fw fa-database"></i> <span>MariaDB Database</span></a></li>
+      <li><a href="/cron/"><i class="fa fa-fw fa-clock-o"></i> <span>Scheduled Cron Jobs</span></a></li>
+      <li><a href="/tconfig.cgi"><i class="fa2 fa-fw fa2-palette"></i> <span>Theme Configuration</span></a></li>
+    </ul>
+  </aside>
+  <x-aside class="x-aside"></x-aside>
+
+  <!-- content (Authentic Theme markup) -->
+  <div id="content" class="__page">
+    <div class="container-fluid col-lg-10 col-lg-offset-1" data-dcontainer="1">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <div class="header">
+            <div class="row">
+              <div data-current-module-name="Dashboard" id="headln2c" class="col-sm-4">
+                <span data-main_title>Dashboard</span><br>
+                <span data-main_title_sub>Server overview &amp; quick access</span>
+              </div>
+              <div data-header-left id="headln2l" class="col-sm-4">
+                <a href="#">Module Index</a><br>
+                <a href="#">Theme Configuration</a><br>
+              </div>
+              <div data-header-right id="headln2r" class="col-sm-4" style="text-align:right;">
+                <button class="btn btn-default btn-sm" onclick="document.documentElement.setAttribute('data-bgs', document.documentElement.getAttribute('data-bgs') === 'nightRider' ? 'gainsboro' : 'nightRider');">
+                  <i class="fa fa-adjust"></i> Toggle dark
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="pv-wrap">
+
+            <div class="pv-hero">
+              <div>
+                <h1>Welcome back, Dony</h1>
+                <p>Everything is running smoothly. Here is what is happening on your server.</p>
+              </div>
+              <span class="pv-badge"><span class="dot"></span> All systems operational</span>
+            </div>
+
+            <div class="pv-grid">
+              <div class="pv-stat">
+                <div class="top"><span class="label">CPU Usage</span><span class="icon"><i class="fa fa-area-chart"></i></span></div>
+                <div class="value">23<small>%</small></div>
+                <div class="pv-bar ok"><i style="width:23%"></i></div>
+              </div>
+              <div class="pv-stat">
+                <div class="top"><span class="label">Memory</span><span class="icon"><i class="fa fa-server"></i></span></div>
+                <div class="value">4.2<small> / 8 GB</small></div>
+                <div class="pv-bar"><i style="width:52%"></i></div>
+              </div>
+              <div class="pv-stat">
+                <div class="top"><span class="label">Disk</span><span class="icon"><i class="fa fa-hdd-o"></i></span></div>
+                <div class="value">68<small>%</small></div>
+                <div class="pv-bar warn"><i style="width:68%"></i></div>
+              </div>
+              <div class="pv-stat">
+                <div class="top"><span class="label">Uptime</span><span class="icon"><i class="fa fa-calendar"></i></span></div>
+                <div class="value">12<small> days</small></div>
+                <div class="pv-bar ok"><i style="width:88%"></i></div>
+              </div>
+            </div>
+
+            <div class="pv-two">
+              <div class="pv-card">
+                <div class="pv-card-head">
+                  <h3>Running Services</h3>
+                  <span class="sub">live</span>
+                </div>
+                <div class="pv-card-body">
+                  <table class="table table-hover" style="margin:0;">
+                    <thead>
+                      <tr><th>Service</th><th>Status</th><th>CPU</th><th>Memory</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><i class="fa fa-fw fa-globe text-primary"></i> nginx</td><td><span class="label label-success">running</span></td><td>1.2%</td><td>86 MB</td></tr>
+                      <tr><td><i class="fa fa-fw fa-database text-primary"></i> mariadb</td><td><span class="label label-success">running</span></td><td>4.8%</td><td>412 MB</td></tr>
+                      <tr><td><i class="fa fa-fw fa-lock text-primary"></i> sshd</td><td><span class="label label-success">running</span></td><td>0.1%</td><td>12 MB</td></tr>
+                      <tr><td><i class="fa fa-fw fa-envelope text-primary"></i> postfix</td><td><span class="label label-warning">degraded</span></td><td>0.4%</td><td>34 MB</td></tr>
+                      <tr><td><i class="fa fa-fw fa-cube text-primary"></i> docker</td><td><span class="label label-success">running</span></td><td>2.3%</td><td>198 MB</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="pv-card">
+                <div class="pv-card-head"><h3>Quick Actions</h3></div>
+                <div class="pv-actions">
+                  <div class="pv-action"><i class="fa fa-terminal"></i> Terminal</div>
+                  <div class="pv-action"><i class="fa fa-folder-open"></i> Files</div>
+                  <div class="pv-action"><i class="fa fa-cogs"></i> Services</div>
+                  <div class="pv-action"><i class="fa fa-globe"></i> Network</div>
+                  <div class="pv-action"><i class="fa fa-users"></i> Users</div>
+                  <div class="pv-action"><i class="fa fa-download"></i> Updates</div>
+                </div>
+                <div class="pv-card-head" style="border-top:1px solid var(--p-border); border-bottom:0;"><h3>Recent Activity</h3></div>
+                <ul class="pv-activity">
+                  <li><span class="av"><i class="fa fa-check"></i></span><div><div class="t">Backup completed</div><div class="s">2 minutes ago</div></div></li>
+                  <li><span class="av"><i class="fa fa-user-plus"></i></span><div><div class="t">New user created</div><div class="s">18 minutes ago</div></div></li>
+                  <li><span class="av"><i class="fa fa-refresh"></i></span><div><div class="t">System updated</div><div class="s">1 hour ago</div></div></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../unauthenticated/js/1panel/vue.global.prod.js"></script>
+  <script src="../unauthenticated/js/1panel/vuetify.min.js"></script>
+  <script src="../unauthenticated/js/1panel/1panel.js"></script>
+</body>
+</html>

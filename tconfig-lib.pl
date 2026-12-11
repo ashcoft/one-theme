@@ -723,6 +723,9 @@ sub settings_get_select_navigation_color
                     <option value="white"'
       . ($v eq 'white' && ' selected') . '>White</option>
 
+                    <option value="1panel"'
+      . ($v eq '1panel' && ' selected') . '>1Panel (Blue)</option>
+
 
 
       </select>';

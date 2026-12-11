@@ -1,0 +1,1255 @@
+@font-face {
+  font-family: "Material Design Icons";
+  src: url("fonts/materialdesignicons-webfont.woff2?v=7.4.47") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+/*!
+ * 1Panel Theme for Webmin / Usermin
+ * A modern, 1Panel-inspired skin for Authentic Theme.
+ *
+ * Design language borrowed from 1Panel (https://github.com/1Panel-dev/1Panel):
+ *   - primary blue #005eeb, soft blue tints, white cards, 12px radii
+ *   - "card menu" sidebar items with a blue active bar
+ *   - airy #f4f4f4 workspace, subtle blue-tinted shadows
+ *   - gentle motion: fade/slide page entrances, hover lift, ripple
+ *
+ * Licensed under MIT. Original Authentic Theme (c) Ilia Rostovtsev.
+ */
+
+/* ==========================================================================
+   1. Design tokens
+   ========================================================================== */
+
+:root {
+  --p-primary: #005eeb;
+  --p-primary-hover: #196eed;
+  --p-primary-active: #0049bd;
+  --p-primary-1: #196eed;
+  --p-primary-2: #337eef;
+  --p-primary-3: #4c8ef1;
+  --p-primary-5: #7faef5;
+  --p-primary-7: #b2cef9;
+  --p-primary-9: #e5eefd;
+
+  --p-bg: #f4f4f4;
+  --p-bg-soft: #f8f9fb;
+  --p-surface: #ffffff;
+  --p-surface-2: #fafafa;
+
+  --p-text: #1f2329;
+  --p-text-regular: #646a73;
+  --p-text-secondary: #8f959e;
+  --p-text-disabled: #bbbfc4;
+
+  --p-border: #f2f2f2;
+  --p-border-strong: #e4e7ed;
+  --p-border-input: #dcdfe6;
+
+  --p-radius-sm: 6px;
+  --p-radius: 8px;
+  --p-radius-lg: 12px;
+
+  --p-shadow: 0 0 4px rgba(0, 94, 235, 0.1);
+  --p-shadow-card: 0 2px 10px rgba(31, 35, 41, 0.06);
+  --p-shadow-hover: 0 8px 24px rgba(0, 94, 235, 0.14);
+
+  --p-success: #16a34a;
+  --p-warning: #f59e0b;
+  --p-danger: #dc2626;
+  --p-info: #005eeb;
+
+  --p-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --p-dur: 0.24s;
+
+  /* Map Authentic Theme variables onto the 1Panel palette */
+  --left-menu-width: 236px;
+  --left-menu-width-gap: var(--left-menu-width);
+  --r-menu: 10px;
+  --border-radius-input: 6px;
+  --text-color: var(--p-text);
+  --text-color-stressed: var(--p-text);
+  --text-color-muted: var(--p-text-regular);
+  --link-color: var(--p-primary);
+  --border-color: var(--p-border);
+  --border-color-dark: var(--p-border-strong);
+  --border-color-darker: #d4d7dd;
+  --border-color-input: var(--p-border-input);
+  --bg-color: var(--p-bg);
+  --main-content: var(--p-surface);
+  --bg-color-selected: rgba(0, 94, 235, 0.08);
+  --bg-table-header: var(--p-surface-2);
+  --bg-table-header-outer: #f5f7fa;
+  --font-family: "RobotoLocal", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: "RobotoMonoLocal", "SFMono-Regular", Menlo, Consolas, monospace;
+  --toggle-bg-color-checked: var(--p-primary);
+  --piechart-color-ok: var(--p-success);
+  --piechart-color-warn: var(--p-warning);
+  --piechart-color-crit: var(--p-danger);
+}
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+
+html,
+body {
+  font-family: var(--font-family);
+  color: var(--p-text);
+  background-color: var(--p-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  border-top: 0 !important;
+}
+
+a {
+  color: var(--p-primary);
+  transition: color var(--p-dur) var(--p-ease);
+}
+
+a:hover,
+a:focus {
+  color: var(--p-primary-hover);
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(0, 94, 235, 0.16);
+  color: var(--p-text);
+}
+
+/* ==========================================================================
+   3. Layout / workspace
+   ========================================================================== */
+
+#content {
+  background-color: var(--p-bg) !important;
+}
+
+#content > .container-fluid[data-dcontainer] {
+  float: none !important;
+  width: auto !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 20px 24px 40px !important;
+  box-sizing: border-box;
+}
+
+/* Outer page card */
+#content > .container-fluid[data-dcontainer] > .panel.panel-default {
+  background: var(--p-surface) !important;
+  border: 1px solid var(--p-border) !important;
+  border-radius: var(--p-radius-lg) !important;
+  box-shadow: var(--p-shadow-card) !important;
+  overflow: hidden;
+  animation: at1p-page-in 0.42s var(--p-ease) both;
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading {
+  padding: 16px 22px !important;
+  background: var(--p-surface) !important;
+  border-bottom: 1px solid var(--p-border) !important;
+  border-radius: 0 !important;
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading #headln2c {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  color: var(--p-text);
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-body {
+  padding: 22px !important;
+  border: 0 !important;
+}
+
+/* Nested cards inside modules get a lighter treatment */
+#content .panel.panel-default .panel.panel-default,
+#content .panel.panel-default .panel {
+  border-radius: var(--p-radius);
+}
+
+#content .panel .panel-heading {
+  background: var(--p-surface-2) !important;
+  border-bottom: 1px solid var(--p-border) !important;
+  color: var(--p-text) !important;
+  font-weight: 600;
+}
+
+#content .panel .panel-body {
+  background: var(--p-surface);
+}
+
+/* ==========================================================================
+   4. Sidebar — 1Panel card menu
+   ========================================================================== */
+
+#sidebar {
+  width: var(--left-menu-width) !important;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(0, 94, 235, 0.16) 0%, rgba(0, 94, 235, 0) 60%),
+    linear-gradient(180deg, #eef4ff 0%, #f7faff 45%, #ffffff 100%) !important;
+  color: var(--p-text) !important;
+  box-shadow: 1px 0 0 var(--p-border) !important;
+  border-right: 1px solid rgba(0, 94, 235, 0.06);
+}
+
+#sidebar a,
+#sidebar span,
+#sidebar .fa,
+#sidebar i {
+  color: var(--p-text-regular) !important;
+}
+
+#sidebar .switch-mins a {
+  background-color: transparent !important;
+  color: var(--p-text-regular) !important;
+}
+
+/* Menu list */
+#sidebar ul.navigation {
+  padding: 6px 10px 18px !important;
+}
+
+#sidebar ul.navigation > li:not(.menu-container):not(.menu-separator):not(.sub-wrapper) {
+  margin: 6px 0 !important;
+  border-left: 0 !important;
+}
+
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--p-radius) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: var(--p-shadow);
+  line-height: 1.25 !important;
+  white-space: normal;
+  transition:
+    transform var(--p-dur) var(--p-ease),
+    box-shadow var(--p-dur) var(--p-ease),
+    background-color var(--p-dur) var(--p-ease),
+    border-color var(--p-dur) var(--p-ease);
+}
+
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a > i,
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a > .fa {
+  flex: 0 0 auto;
+  width: 20px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--p-text-secondary) !important;
+  transition: color var(--p-dur) var(--p-ease), transform var(--p-dur) var(--p-ease);
+}
+
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a > span {
+  flex: 1 1 auto;
+  font-weight: 500;
+  font-size: 13.5px;
+}
+
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover {
+  background: #ffffff !important;
+  border-color: rgba(0, 94, 235, 0.18) !important;
+  box-shadow: var(--p-shadow-hover);
+  transform: translateX(2px);
+}
+
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover > i,
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover > .fa,
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover > span {
+  color: var(--p-primary) !important;
+}
+
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover > i,
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover > .fa {
+  transform: scale(1.08);
+}
+
+/* Active item — white card + blue outline + accent bar (1Panel signature) */
+#sidebar ul.navigation > li.active:not(.menu-container),
+#sidebar ul.navigation > li.sub_active:not(.menu-container) {
+  border-left: 0 !important;
+  background: transparent !important;
+}
+
+#sidebar ul.navigation > li.active:not(.menu-container) > a,
+#sidebar ul.navigation > li.sub_active:not(.menu-container) > a {
+  position: relative;
+  background: #ffffff !important;
+  border-color: var(--p-primary) !important;
+  box-shadow: var(--p-shadow-hover);
+  color: var(--p-primary) !important;
+}
+
+#sidebar ul.navigation > li.active:not(.menu-container) > a::before,
+#sidebar ul.navigation > li.sub_active:not(.menu-container) > a::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 4px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 4px;
+  background: var(--p-primary);
+  animation: at1p-accent-in 0.28s var(--p-ease) both;
+}
+
+#sidebar ul.navigation > li.active:not(.menu-container) > a > i,
+#sidebar ul.navigation > li.active:not(.menu-container) > a > .fa,
+#sidebar ul.navigation > li.sub_active:not(.menu-container) > a > i,
+#sidebar ul.navigation > li.sub_active:not(.menu-container) > a > .fa,
+#sidebar ul.navigation > li.active:not(.menu-container) > a > span,
+#sidebar ul.navigation > li.sub_active:not(.menu-container) > a > span {
+  color: var(--p-primary) !important;
+}
+
+#sidebar ul.navigation > li.active:not(.menu-container) > a > span,
+#sidebar ul.navigation > li.sub_active:not(.menu-container) > a > span {
+  padding-left: 10px;
+}
+
+/* Sub menu */
+#sidebar ul.sub {
+  margin: 4px 0 8px !important;
+  padding: 2px 0 2px 6px !important;
+}
+
+#sidebar ul.sub li:before {
+  background: rgba(0, 94, 235, 0.18) !important;
+  left: 18px !important;
+}
+
+#sidebar ul.sub > li > a {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 10px 6px 22px !important;
+  border-radius: var(--p-radius-sm) !important;
+  color: var(--p-text-regular) !important;
+  font-size: 13px;
+  transition: background-color var(--p-dur) var(--p-ease), color var(--p-dur) var(--p-ease);
+}
+
+#sidebar ul.sub > li > a:hover {
+  background: rgba(0, 94, 235, 0.08) !important;
+  color: var(--p-primary) !important;
+}
+
+#sidebar ul.sub > li.sub_active > a {
+  color: var(--p-primary) !important;
+  background: rgba(0, 94, 235, 0.1) !important;
+  font-weight: 600;
+}
+
+#sidebar ul.sub > li > a > i,
+#sidebar ul.sub > li > a > .fa {
+  color: var(--p-text-secondary) !important;
+}
+
+/* Search + switches inside the sidebar */
+#sidebar .form-control,
+#sidebar .form-control:focus {
+  height: 38px !important;
+  border-radius: var(--p-radius) !important;
+  border: 1px solid var(--p-border-strong) !important;
+  background: #ffffff !important;
+  color: var(--p-text) !important;
+  box-shadow: none !important;
+}
+
+#sidebar .form-control::placeholder {
+  color: var(--p-text-disabled) !important;
+}
+
+#sidebar .form-group i.fa.fa-search {
+  color: var(--p-text-secondary) !important;
+}
+
+#sidebar .form-group input:focus + i.fa.fa-search {
+  color: var(--p-primary) !important;
+}
+
+#sidebar .menu-container.menu-status span {
+  color: var(--p-text-regular) !important;
+  border-color: var(--p-border-strong) !important;
+}
+
+/* Logo area */
+#sidebar .logo,
+#sidebar #logo {
+  padding: 10px 14px 6px;
+}
+
+/* Mobile toggle */
+.mobile-menu-toggler > .btn-primary,
+.mobile-menu-toggler > .btn-menu-toggler {
+  border: 0 !important;
+  border-radius: 0 var(--p-radius) var(--p-radius) 0 !important;
+  background: var(--p-primary) !important;
+  box-shadow: var(--p-shadow-hover) !important;
+}
+
+/* ==========================================================================
+   5. Tables
+   ========================================================================== */
+
+#content .table > thead > tr > th,
+#content .table > thead > tr > td,
+#content .ui_grid_table .thead b,
+#content .ui_columns_headers .ui_columns_row,
+#content table.table > thead > tr > th {
+  background: var(--p-surface-2) !important;
+  color: var(--p-text) !important;
+  font-weight: 600 !important;
+  border-color: var(--p-border) !important;
+}
+
+#content .table > tbody > tr > td,
+#content .table > tbody > tr > th {
+  border-color: var(--p-border) !important;
+  vertical-align: middle;
+}
+
+#content .table > tbody > tr:hover,
+#content .table-hover > tbody > tr:hover {
+  background: var(--p-primary-9) !important;
+}
+
+#content .table > tbody > tr > td,
+#content .table > tbody > tr > th {
+  padding: 10px 12px !important;
+}
+
+/* ==========================================================================
+   6. Forms & inputs
+   ========================================================================== */
+
+.form-control,
+.ui_textbox,
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="search"],
+textarea,
+select,
+.ui_select {
+  border: 1px solid var(--p-border-input) !important;
+  border-radius: var(--p-radius-sm) !important;
+  background: var(--p-surface) !important;
+  color: var(--p-text) !important;
+  box-shadow: none !important;
+  transition: border-color var(--p-dur) var(--p-ease), box-shadow var(--p-dur) var(--p-ease);
+}
+
+.form-control:focus,
+.ui_textbox:focus,
+input:focus,
+textarea:focus,
+select:focus,
+.ui_select:focus {
+  border-color: var(--p-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 94, 235, 0.14) !important;
+  outline: none !important;
+}
+
+label,
+.control-label,
+.ui_label,
+.col_label {
+  color: var(--p-text) !important;
+  font-weight: 500;
+}
+
+/* Checkboxes / radios */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--p-primary);
+}
+
+/* ==========================================================================
+   7. Buttons
+   ========================================================================== */
+
+.btn {
+  border-radius: var(--p-radius-sm) !important;
+  font-weight: 500;
+  transition:
+    transform var(--p-dur) var(--p-ease),
+    box-shadow var(--p-dur) var(--p-ease),
+    background-color var(--p-dur) var(--p-ease),
+    border-color var(--p-dur) var(--p-ease);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-primary {
+  background-color: var(--p-primary) !important;
+  border-color: var(--p-primary) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(0, 94, 235, 0.28) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--p-primary-hover) !important;
+  border-color: var(--p-primary-hover) !important;
+  box-shadow: 0 6px 18px rgba(0, 94, 235, 0.34) !important;
+  transform: translateY(-1px);
+}
+
+.btn-default {
+  background-color: #fff !important;
+  border-color: var(--p-border-strong) !important;
+  color: var(--p-text-regular) !important;
+}
+
+.btn-default:hover,
+.btn-default:focus {
+  background-color: var(--p-primary-9) !important;
+  border-color: var(--p-primary-7) !important;
+  color: var(--p-primary) !important;
+}
+
+.btn-success {
+  background-color: var(--p-success) !important;
+  border-color: var(--p-success) !important;
+}
+
+.btn-danger {
+  background-color: var(--p-danger) !important;
+  border-color: var(--p-danger) !important;
+}
+
+.btn-warning {
+  background-color: var(--p-warning) !important;
+  border-color: var(--p-warning) !important;
+  color: #fff !important;
+}
+
+.btn-link {
+  color: var(--p-primary) !important;
+}
+
+/* Ripple on clickable primary controls */
+.btn-primary,
+.btn-success,
+.btn-danger,
+.btn-warning,
+.at1p-ripple {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary::after,
+.btn-success::after,
+.btn-danger::after,
+.btn-warning::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--at1p-x, 50%) var(--at1p-y, 50%), rgba(255, 255, 255, 0.55), transparent 60%);
+  opacity: 0;
+  transform: scale(0.2);
+  pointer-events: none;
+}
+
+.btn-primary.at1p-rippling::after,
+.btn-success.at1p-rippling::after,
+.btn-danger.at1p-rippling::after,
+.btn-warning.at1p-rippling::after {
+  animation: at1p-ripple 0.55s var(--p-ease);
+}
+
+/* ==========================================================================
+   8. Nav tabs, dropdowns, modals, alerts, labels
+   ========================================================================== */
+
+.nav-tabs {
+  border-bottom-color: var(--p-border) !important;
+}
+
+.nav-tabs > li > a {
+  border: 0 !important;
+  border-radius: var(--p-radius-sm) var(--p-radius-sm) 0 0 !important;
+  color: var(--p-text-regular) !important;
+  transition: color var(--p-dur) var(--p-ease), background-color var(--p-dur) var(--p-ease);
+}
+
+.nav-tabs > li > a:hover {
+  background: var(--p-primary-9) !important;
+  color: var(--p-primary) !important;
+}
+
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:hover,
+.nav-tabs > li.active > a:focus {
+  color: var(--p-primary) !important;
+  border-bottom: 2px solid var(--p-primary) !important;
+  background: transparent !important;
+}
+
+.dropdown-menu {
+  border: 1px solid var(--p-border) !important;
+  border-radius: var(--p-radius) !important;
+  box-shadow: 0 10px 30px rgba(31, 35, 41, 0.12) !important;
+  padding: 6px !important;
+  animation: at1p-pop-in 0.16s var(--p-ease) both;
+}
+
+.dropdown-menu > li > a {
+  border-radius: var(--p-radius-sm);
+  color: var(--p-text-regular) !important;
+  transition: background-color var(--p-dur) var(--p-ease), color var(--p-dur) var(--p-ease);
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  background: var(--p-primary-9) !important;
+  color: var(--p-primary) !important;
+}
+
+.modal-content {
+  border: 0 !important;
+  border-radius: var(--p-radius-lg) !important;
+  box-shadow: 0 24px 60px rgba(31, 35, 41, 0.22) !important;
+  overflow: hidden;
+  animation: at1p-pop-in 0.2s var(--p-ease) both;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--p-border) !important;
+  padding: 16px 20px !important;
+}
+
+.modal-body {
+  padding: 20px !important;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--p-border) !important;
+  padding: 14px 20px !important;
+}
+
+.alert {
+  border-radius: var(--p-radius) !important;
+  border-width: 1px !important;
+}
+
+.label-primary {
+  background: var(--p-primary) !important;
+}
+
+.badge {
+  border-radius: 10px;
+  background: var(--p-primary) !important;
+}
+
+.tooltip-inner {
+  border-radius: var(--p-radius-sm) !important;
+  background: #1f2329 !important;
+  padding: 6px 10px !important;
+  font-size: 12px;
+}
+
+.tooltip.top .tooltip-arrow {
+  border-top-color: #1f2329 !important;
+}
+
+/* Right side tab panel */
+.right-side-tabs {
+  border-left: 1px solid var(--p-border);
+  box-shadow: -12px 0 40px rgba(31, 35, 41, 0.08) !important;
+}
+
+.right-side-tabs .nav-tabs > li.active > a {
+  border-bottom-color: var(--p-primary) !important;
+}
+
+/* ==========================================================================
+   9. Scrollbars
+   ========================================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d7dbe0 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #d7dbe0;
+  border-radius: 20px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #c3c8cf;
+}
+
+/* ==========================================================================
+   10. Motion
+   ========================================================================== */
+
+@keyframes at1p-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes at1p-accent-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes at1p-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes at1p-ripple {
+  from {
+    opacity: 0.55;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes at1p-shimmer {
+  from {
+    background-position: -400px 0;
+  }
+  to {
+    background-position: 400px 0;
+  }
+}
+
+@keyframes at1p-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 94, 235, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(0, 94, 235, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 94, 235, 0);
+  }
+}
+
+/* Staggered entrance for the first-level menu cards */
+#sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a {
+  animation: at1p-menu-in 0.36s var(--p-ease) both;
+}
+
+#sidebar ul.navigation > li:nth-child(1) > a { animation-delay: 0.01s; }
+#sidebar ul.navigation > li:nth-child(2) > a { animation-delay: 0.02s; }
+#sidebar ul.navigation > li:nth-child(3) > a { animation-delay: 0.03s; }
+#sidebar ul.navigation > li:nth-child(4) > a { animation-delay: 0.04s; }
+#sidebar ul.navigation > li:nth-child(5) > a { animation-delay: 0.05s; }
+#sidebar ul.navigation > li:nth-child(6) > a { animation-delay: 0.06s; }
+#sidebar ul.navigation > li:nth-child(7) > a { animation-delay: 0.07s; }
+#sidebar ul.navigation > li:nth-child(8) > a { animation-delay: 0.08s; }
+
+@keyframes at1p-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Loading shimmer utility */
+.at1p-skeleton {
+  background: linear-gradient(90deg, #eef1f5 25%, #f7f9fc 37%, #eef1f5 63%);
+  background-size: 800px 100%;
+  animation: at1p-shimmer 1.4s linear infinite;
+  border-radius: var(--p-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ==========================================================================
+   11. Dark mode (1Panel dark palette)
+   ========================================================================== */
+
+html[data-bgs="nightRider"] {
+  --p-bg: #16181d;
+  --p-bg-soft: #1c1f26;
+  --p-surface: #1f232b;
+  --p-surface-2: #252a33;
+  --p-text: #e8eaed;
+  --p-text-regular: #b7bcc4;
+  --p-text-secondary: #8b919b;
+  --p-border: #2a2f38;
+  --p-border-strong: #353b46;
+  --p-border-input: #3a404b;
+  --p-primary-9: rgba(0, 94, 235, 0.16);
+  --p-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+  --p-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --p-shadow-hover: 0 8px 24px rgba(0, 94, 235, 0.25);
+  --text-color: var(--p-text);
+  --text-color-stressed: var(--p-text);
+  --text-color-muted: var(--p-text-regular);
+  --border-color: var(--p-border);
+  --border-color-dark: var(--p-border-strong);
+  --border-color-darker: #444b57;
+  --main-content: var(--p-surface);
+  --bg-table-header: var(--p-surface-2);
+  --bg-table-header-outer: var(--p-surface-2);
+}
+
+html[data-bgs="nightRider"] #sidebar {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(0, 94, 235, 0.28) 0%, rgba(0, 94, 235, 0) 60%),
+    linear-gradient(180deg, #12151b 0%, #171a21 100%) !important;
+  border-right-color: var(--p-border);
+}
+
+html[data-bgs="nightRider"] #sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+html[data-bgs="nightRider"] #sidebar ul.navigation > li:not(.menu-container):not(.sub-wrapper) > a:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+html[data-bgs="nightRider"] #sidebar ul.navigation > li.active:not(.menu-container) > a,
+html[data-bgs="nightRider"] #sidebar ul.navigation > li.sub_active:not(.menu-container) > a {
+  background: rgba(0, 94, 235, 0.18) !important;
+  border-color: var(--p-primary) !important;
+}
+
+html[data-bgs="nightRider"] #content > .container-fluid[data-dcontainer] > .panel.panel-default {
+  background: var(--p-surface) !important;
+  border-color: var(--p-border) !important;
+}
+
+html[data-bgs="nightRider"] #content .table > tbody > tr:hover,
+html[data-bgs="nightRider"] #content .table-hover > tbody > tr:hover {
+  background: rgba(0, 94, 235, 0.14) !important;
+}
+
+html[data-bgs="nightRider"] .dropdown-menu,
+html[data-bgs="nightRider"] .modal-content {
+  background: var(--p-surface) !important;
+  color: var(--p-text) !important;
+}
+
+/* ==========================================================================
+   12. Login page
+   ========================================================================== */
+
+body.session_login {
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(0, 94, 235, 0.22) 0%, rgba(0, 94, 235, 0) 60%),
+    radial-gradient(50% 40% at 90% 90%, rgba(25, 110, 237, 0.18) 0%, rgba(0, 94, 235, 0) 60%),
+    linear-gradient(135deg, #eef4ff 0%, #f7faff 55%, #eaf1ff 100%) !important;
+}
+
+body.session_login .form-signin {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 94, 235, 0.12) !important;
+  border-radius: var(--p-radius-lg) !important;
+  box-shadow: 0 24px 60px rgba(0, 94, 235, 0.16) !important;
+  animation: at1p-page-in 0.5s var(--p-ease) both;
+}
+
+body.session_login .form-signin .btn-primary {
+  height: 42px;
+  font-size: 15px;
+}
+
+body.session_login .form-signin input {
+  height: 42px !important;
+}
+
+/* ==========================================================================
+   13. Responsive
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  #content > .container-fluid[data-dcontainer] {
+    padding: 14px 12px 28px !important;
+  }
+
+  #content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading {
+    padding: 12px 14px !important;
+  }
+
+  #content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-body {
+    padding: 14px !important;
+  }
+}
+
+/* ==========================================================================
+   14. Vue / Vuetify Quick Launch dock
+   ========================================================================== */
+
+.at1p-dock-inner {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  pointer-events: auto;
+  z-index: 1000050;
+}
+
+.at1p-fab {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #196eed 0%, #005eeb 100%) !important;
+  animation: at1p-pulse-ring 2.8s infinite;
+  transition: transform 0.24s var(--p-ease), box-shadow 0.24s var(--p-ease);
+}
+
+.at1p-fab:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 32px rgba(0, 94, 235, 0.4) !important;
+}
+
+.at1p-panel {
+  position: absolute;
+  right: 0;
+  bottom: 74px;
+  overflow: hidden;
+  border: 1px solid var(--p-border) !important;
+  background: var(--p-surface) !important;
+  box-shadow: 0 24px 70px rgba(31, 35, 41, 0.24) !important;
+}
+
+.at1p-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 12px;
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(0, 94, 235, 0.1) 0%, rgba(0, 94, 235, 0) 70%),
+    var(--p-surface);
+  border-bottom: 1px solid var(--p-border);
+}
+
+.at1p-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.at1p-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--p-primary);
+  box-shadow: 0 0 0 4px rgba(0, 94, 235, 0.16);
+}
+
+.at1p-h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--p-text);
+  line-height: 1.2;
+}
+
+.at1p-sub {
+  font-size: 12px;
+  color: var(--p-text-secondary);
+  margin-top: 2px;
+}
+
+.at1p-clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p-primary);
+  background: var(--p-primary-9);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.at1p-search {
+  padding: 12px 16px 4px;
+}
+
+.at1p-search .v-field {
+  border-radius: 10px !important;
+}
+
+.at1p-quick {
+  padding: 8px 16px 4px;
+}
+
+.at1p-quick-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p-text-secondary);
+  margin-bottom: 8px;
+}
+
+.at1p-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.at1p-chip {
+  transition: transform 0.18s var(--p-ease), box-shadow 0.18s var(--p-ease);
+}
+
+.at1p-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 94, 235, 0.18);
+}
+
+.at1p-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 6px 8px !important;
+  background: transparent !important;
+}
+
+.at1p-item {
+  border-radius: 10px;
+  margin: 2px 0;
+  animation: at1p-item-in 0.32s var(--p-ease) both;
+}
+
+.at1p-item:hover {
+  background: var(--p-primary-9) !important;
+}
+
+.at1p-avatar {
+  background: var(--p-primary-9) !important;
+  color: var(--p-primary) !important;
+  margin-right: 10px;
+}
+
+.at1p-empty {
+  padding: 26px 10px;
+  text-align: center;
+  color: var(--p-text-secondary);
+  font-size: 13px;
+}
+
+.at1p-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid var(--p-border);
+  font-size: 11.5px;
+  color: var(--p-text-secondary);
+  background: var(--p-surface-2);
+}
+
+.at1p-foot kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  margin: 0 1px;
+  font-size: 10.5px;
+  font-family: var(--font-family-mono);
+  color: var(--p-text-regular);
+  background: var(--p-surface);
+  border: 1px solid var(--p-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+.at1p-brand {
+  color: var(--p-primary);
+  font-weight: 600;
+}
+
+@keyframes at1p-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.at1p-menu-enter-active,
+.at1p-menu-leave-active {
+  transition: opacity 0.2s var(--p-ease), transform 0.2s var(--p-ease);
+}
+
+.at1p-menu-enter-from,
+.at1p-menu-leave-to {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+/* ==========================================================================
+   15. Header layout polish
+   ========================================================================== */
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header > .row {
+  display: flex !important;
+  align-items: center;
+  gap: 18px;
+  overflow: visible !important;
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header > .row > #headln2c,
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header > .row > #headln2l,
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header > .row > #headln2r {
+  float: none !important;
+  width: auto !important;
+  min-width: 0;
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header > .row > #headln2c {
+  flex: 1 1 auto;
+  text-align: left;
+  white-space: normal;
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header > .row > #headln2l {
+  flex: 0 0 auto;
+  text-align: left;
+  white-space: nowrap;
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header > .row > #headln2r {
+  flex: 0 0 auto;
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header #headln2c span[data-main_title] {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--p-text);
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header #headln2c span[data-main_title_sub] {
+  font-size: 13.5px;
+  color: var(--p-text-secondary);
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header #headln2l a {
+  display: inline-block;
+  margin-right: 14px;
+  font-size: 13px;
+  color: var(--p-primary) !important;
+}
+
+#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header #headln2l br {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  #content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header > .row {
+    flex-wrap: wrap;
+  }
+  #content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-heading .header > .row > #headln2r {
+    margin-left: 0;
+  }
+}
+
+/* Dark-mode form controls in the sidebar */
+html[data-bgs="nightRider"] #sidebar .form-control,
+html[data-bgs="nightRider"] #sidebar .form-control:focus {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: var(--p-border-strong) !important;
+  color: var(--p-text) !important;
+}
+
+html[data-bgs="nightRider"] #sidebar .form-control::placeholder {
+  color: var(--p-text-disabled) !important;
+}
+
+html[data-bgs="nightRider"] .at1p-panel {
+  border-color: var(--p-border-strong) !important;
+}
+
+@media (max-width: 540px) {
+  .at1p-dock-inner {
+    right: 14px;
+    bottom: 14px;
+  }
+  .at1p-panel {
+    width: calc(100vw - 28px) !important;
+  }
+}
+
+/* Vuetify renders icon names as `mdi-*` classes; make sure the MDI font is
+   applied even when the `mdi` base class is not present (needed in Shadow DOM). */
+.v-icon[class*="mdi-"],
+.mdi,
+.mdi-set,
+.mdi:before,
+.mdi-set:before {
+  font-family: "Material Design Icons" !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
