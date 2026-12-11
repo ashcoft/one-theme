@@ -1,5 +1,5 @@
 desc=1Panel Theme
-longdesc=A modern 1Panel-inspired theme for Webmin/Usermin, forked from Authentic Theme. Blue accent palette, card-style sidebar, soft shadows and a Vue 3 + Vuetify Quick Launch palette (https://github.com/ashcoft/authentic-theme)
+longdesc=A modern 1Panel-inspired theme for Webmin/Usermin, forked from Authentic Theme. Blue accent palette, card-style sidebar, soft shadows and a Vue 3 + Vuetify Quick Launch palette (https://github.com/ashcoft/one-theme)
 bootstrap=3
 spa=1
 nomodcall=xnavigation=1
