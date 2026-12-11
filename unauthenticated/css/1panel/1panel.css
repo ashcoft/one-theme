@@ -1253,3 +1253,13 @@ html[data-bgs="nightRider"] .at1p-panel {
   -moz-osx-font-smoothing: grayscale;
 }
 
+
+/* Respect Authentic Theme's collapsed navigation state. */
+html[data-navigation-collapsed="1"] #sidebar {
+  width: 0 !important;
+  overflow: hidden !important;
+}
+
+html[data-navigation-collapsed="1"] #content {
+  margin-left: 0 !important;
+}
