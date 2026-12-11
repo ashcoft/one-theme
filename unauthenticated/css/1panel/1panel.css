@@ -1318,7 +1318,7 @@ html[data-bgs="nightRider"] .at1p-panel {
 
 #sidebar .switch-mins input:checked + label {
   color: var(--p-primary) !important;
-  background-color: rgba(0, 94, 235, 0.08) !important;
+  background-color: var(--p-primary-9) !important;
   border-bottom-color: var(--p-primary) !important;
 }
 
@@ -1326,6 +1326,12 @@ html[data-bgs="nightRider"] .at1p-panel {
 #sidebar .switch-mins input:checked + label > span {
   color: var(--p-primary) !important;
   opacity: 1 !important;
+}
+
+html[data-bgs="nightRider"] #sidebar .switch-mins input:checked + label,
+html[data-bgs="nightRider"] #sidebar .switch-mins input:checked + label > i,
+html[data-bgs="nightRider"] #sidebar .switch-mins input:checked + label > span {
+  color: #dbe8ff !important;
 }
 
 

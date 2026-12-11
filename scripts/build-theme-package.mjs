@@ -18,6 +18,18 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
+function findBinary(candidates) {
+  for (const candidate of candidates) if (fs.existsSync(candidate)) return candidate;
+  return null;
+}
+
+const TAR = findBinary(["/usr/bin/tar", "/bin/tar", "/usr/local/bin/tar"]);
+const GPG = findBinary(["/usr/bin/gpg", "/usr/local/bin/gpg", "/bin/gpg"]);
+const SAFE_ENV = {
+  ...process.env,
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+};
+
 function readVersion() {
   if (process.argv[2]) return process.argv[2];
   const info = fs.readFileSync(path.join(root, "theme.info"), "utf8");
@@ -26,14 +38,22 @@ function readVersion() {
 }
 
 const version = readVersion();
-if (!version) {
-  console.error("theme version not found");
+if (!version || !/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version)) {
+  console.error(`invalid theme version: ${version || "(none)"}`);
+  process.exit(1);
+}
+if (!TAR) {
+  console.error("tar executable not found");
   process.exit(1);
 }
 
 const distDir = path.join(root, "dist");
 const themeName = process.env.THEME_PACKAGE_DIR || "authentic-theme";
 const packageName = process.env.THEME_PACKAGE_NAME || "authentic-theme";
+if (!/^[A-Za-z0-9._-]+$/.test(themeName) || !/^[A-Za-z0-9._-]+$/.test(packageName)) {
+  console.error("invalid theme package directory name");
+  process.exit(1);
+}
 const stageRoot = fs.mkdtempSync(path.join(os.tmpdir(), `${packageName}-`));
 const themeDir = path.join(stageRoot, themeName);
 fs.mkdirSync(distDir, { recursive: true });
@@ -94,17 +114,21 @@ if (!privateKey) {
   console.log("GPG_PRIVATE_KEY not set; skipping signature");
   process.exit(0);
 }
+if (!GPG) {
+  console.error("gpg executable not found");
+  process.exit(1);
+}
 
 const keyFile = path.join(distDir, ".gpg-private-key");
 fs.writeFileSync(keyFile, privateKey, { mode: 0o600 });
 try {
-  execFileSync("gpg", ["--batch", "--yes", "--import", keyFile], { stdio: "inherit" });
+  execFileSync(GPG, ["--batch", "--yes", "--import", keyFile], { stdio: "inherit", env: SAFE_ENV });
   const args = ["--batch", "--yes", "--armor", "--detach-sign", "--output", signature];
   if (process.env.GPG_PASSPHRASE) {
     args.push("--pinentry-mode", "loopback", "--passphrase", process.env.GPG_PASSPHRASE);
   }
   args.push(archive);
-  execFileSync("gpg", args, { stdio: "inherit" });
+  execFileSync(GPG, args, { stdio: "inherit", env: SAFE_ENV });
   console.log(`signed ${path.relative(root, signature)}`);
 } finally {
   fs.rmSync(keyFile, { force: true });

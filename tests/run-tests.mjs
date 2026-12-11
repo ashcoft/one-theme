@@ -58,10 +58,17 @@ function assertNotIncludes(haystack, needle, label) {
   assert(!haystack.includes(needle), `${label || "value"} must not contain ${JSON.stringify(needle)}`);
 }
 
-function commandExists(cmd) {
-  const probe = spawnSync(cmd, ["--version"], { stdio: "ignore" });
-  return !probe.error && probe.status === 0;
+function findBinary(candidates) {
+  for (const p of candidates) if (fs.existsSync(p)) return p;
+  return null;
 }
+
+const PERL = findBinary(["/usr/bin/perl", "/usr/local/bin/perl", "/bin/perl"]);
+const TAR = findBinary(["/usr/bin/tar", "/bin/tar", "/usr/local/bin/tar"]);
+const SAFE_ENV = {
+  ...process.env,
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+};
 
 /* ------------------------------------------------------------------ */
 /* 1. Required files                                                   */
@@ -134,16 +141,16 @@ check("JavaScript syntax", () => {
     "tests/run-tests.mjs"
   ];
   for (const f of files) {
-    const r = spawnSync(process.execPath, ["--check", abs(f)], { encoding: "utf8" });
+    const r = spawnSync(process.execPath, ["--check", abs(f)], { encoding: "utf8", env: SAFE_ENV });
     assert(r.status === 0, `${f}: ${r.stderr.trim()}`);
   }
   return `${files.length} files`;
 });
 
 check("Perl syntax", () => {
-  if (!commandExists("perl")) return "skipped (perl not installed)";
+  if (!PERL) return "skipped (perl not installed)";
   for (const f of ["authentic-init.pl", "tconfig-lib.pl"]) {
-    const r = spawnSync("perl", ["-c", abs(f)], { encoding: "utf8" });
+    const r = spawnSync(PERL, ["-c", abs(f)], { encoding: "utf8", env: SAFE_ENV });
     assert(r.status === 0, `${f}: ${(r.stderr || r.stdout).trim()}`);
   }
   return "2 files";
@@ -436,17 +443,18 @@ check("version sync keeps theme.info and package.json aligned", () => {
 });
 
 check("Webmin theme package builds with expected contents", () => {
-  if (!commandExists("tar")) return "skipped (tar not installed)";
+  if (!TAR) return "skipped (tar not installed)";
   const outDir = path.join(root, "dist");
   fs.rmSync(outDir, { recursive: true, force: true });
   const build = spawnSync(process.execPath, ["scripts/build-theme-package.mjs", "0.0.0-test"], {
     cwd: root,
-    encoding: "utf8"
+    encoding: "utf8",
+    env: SAFE_ENV
   });
   assert(build.status === 0, `${build.stdout || ""}\n${build.stderr || ""}`.trim());
   const archive = path.join(outDir, "authentic-theme-0.0.0-test.wbt.gz");
   assert(fs.existsSync(archive), "archive was not created");
-  const list = spawnSync("tar", ["tzf", archive], { encoding: "utf8" });
+  const list = spawnSync(TAR, ["tzf", archive], { encoding: "utf8", env: SAFE_ENV });
   assert(list.status === 0, (list.stderr || "").trim());
   assertIncludes(list.stdout, "authentic-theme/theme.info", "archive");
   assertIncludes(list.stdout, "authentic-theme/authentic-init.pl", "archive");
@@ -454,7 +462,7 @@ check("Webmin theme package builds with expected contents", () => {
   assertNotIncludes(list.stdout, "authentic-theme/.git/", "archive");
   assertNotIncludes(list.stdout, "authentic-theme/tests/", "archive");
   assertNotIncludes(list.stdout, "authentic-theme/package.json", "archive");
-  const verbose = spawnSync("tar", ["tvzf", archive], { encoding: "utf8" });
+  const verbose = spawnSync(TAR, ["tvzf", archive], { encoding: "utf8", env: SAFE_ENV });
   const worker = verbose.stdout.split("\n").find((l) => l.includes("authentic-theme/service-worker.js"));
   assert(worker && !worker.trim().startsWith("l"), "service-worker.js must be a regular file, not a symlink");
   fs.rmSync(outDir, { recursive: true, force: true });
