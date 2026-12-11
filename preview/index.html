@@ -112,7 +112,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 15px 18px; border-bottom: 1px solid var(--p-border);
     }
-    .pv-card-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--p-text); }
+    .pv-card-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--p-text); }
     .pv-card-head .sub { font-size: 12px; color: var(--p-text-secondary); }
     .pv-card-body { padding: 6px 0; }
 
@@ -153,7 +153,7 @@
       <li class="menu-container search-form-container new-layout">
         <form id="webmin_search_form" onsubmit="return false;">
           <div class="form-group">
-            <input type="text" class="form-control sidebar-search" placeholder="Search modules…">
+            <input type="text" class="form-control sidebar-search" placeholder="Search modules…" aria-label="Search modules">
             <i class="fa fa-search"></i>
           </div>
         </form>
@@ -174,7 +174,7 @@
   <x-aside class="x-aside"></x-aside>
 
   <!-- content (Authentic Theme markup) -->
-  <div id="content" class="__page">
+  <div id="content" class="__page" role="main">
     <div class="container-fluid col-lg-10 col-lg-offset-1" data-dcontainer="1">
       <div class="panel panel-default">
         <div class="panel-heading">
@@ -233,7 +233,7 @@
             <div class="pv-two">
               <div class="pv-card">
                 <div class="pv-card-head">
-                  <h3>Running Services</h3>
+                  <h2>Running Services</h2>
                   <span class="sub">live</span>
                 </div>
                 <div class="pv-card-body">
@@ -253,7 +253,7 @@
               </div>
 
               <div class="pv-card">
-                <div class="pv-card-head"><h3>Quick Actions</h3></div>
+                <div class="pv-card-head"><h2>Quick Actions</h2></div>
                 <div class="pv-actions">
                   <div class="pv-action"><i class="fa fa-terminal"></i> Terminal</div>
                   <div class="pv-action"><i class="fa fa-folder-open"></i> Files</div>
@@ -262,7 +262,7 @@
                   <div class="pv-action"><i class="fa fa-users"></i> Users</div>
                   <div class="pv-action"><i class="fa fa-download"></i> Updates</div>
                 </div>
-                <div class="pv-card-head" style="border-top:1px solid var(--p-border); border-bottom:0;"><h3>Recent Activity</h3></div>
+                <div class="pv-card-head" style="border-top:1px solid var(--p-border); border-bottom:0;"><h2>Recent Activity</h2></div>
                 <ul class="pv-activity">
                   <li><span class="av"><i class="fa fa-check"></i></span><div><div class="t">Backup completed</div><div class="s">2 minutes ago</div></div></li>
                   <li><span class="av"><i class="fa fa-user-plus"></i></span><div><div class="t">New user created</div><div class="s">18 minutes ago</div></div></li>

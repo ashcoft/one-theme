@@ -12,8 +12,8 @@ that adds a 1Panel-inspired skin and a Vue 3 + Vuetify 3 Quick Launch palette.
 | `unauthenticated/css/1panel/mdi.css` + `fonts/` | Material Design Icons webfont for Vuetify icons. |
 | `unauthenticated/css/palettes/1panel.min.css` | Optional palette for `data-theme="1panel"`. |
 | `unauthenticated/js/1panel/1panel.js` | Quick Launch app (Vue 3 + Vuetify 3, Shadow DOM isolated). |
-| `unauthenticated/js/1panel/vue.global.prod.js` | Vue 3.5.13 global build (vendored). |
-| `unauthenticated/js/1panel/vuetify.min.js` | Vuetify 3.7.6 UMD build (vendored). |
+| `unauthenticated/js/1panel/vue.global.prod.js` | Vue 3.5.47 global build (vendored). |
+| `unauthenticated/js/1panel/vuetify.min.js` | Vuetify 3.13.8 UMD build (vendored). |
 | `preview/index.html` | Static preview that reuses the real Authentic Theme bundle. |
 | `docs/preview-*.png` | Screenshots used by the README. |
 

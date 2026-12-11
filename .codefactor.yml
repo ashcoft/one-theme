@@ -1,0 +1,23 @@
+# CodeFactor configuration
+# Keep third-party/minified runtime bundles and generated screenshots out of
+# style analysis. Our own source is still reviewed.
+exclude_paths:
+  - "unauthenticated/css/bundle.min.css"
+  - "unauthenticated/css/1panel/vuetify.min.css"
+  - "unauthenticated/css/1panel/mdi.css"
+  - "unauthenticated/css/1panel/fonts/**"
+  - "unauthenticated/js/bundle.min.js"
+  - "unauthenticated/js/1panel/vue.global.prod.js"
+  - "unauthenticated/js/1panel/vuetify.min.js"
+  - "unauthenticated/js/**/*.min.js"
+  - "docs/**"
+  - "preview/**"
+  - "CHANGELOG.md"
+
+exclude_patterns:
+  - "**/*.min.css"
+  - "**/*.min.js"
+  - "unauthenticated/css/1panel/fonts/**"
+  - "docs/**"
+  - "preview/**"
+  - "CHANGELOG.md"

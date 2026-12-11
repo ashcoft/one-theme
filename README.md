@@ -31,7 +31,7 @@ This fork of **Authentic Theme** re-skins Webmin/Usermin with the visual languag
   * rendered inside a **Shadow DOM** so Vuetify's global CSS reset cannot disturb Webmin's Bootstrap layout
 * **1Panel palette entry** — `unauthenticated/css/palettes/1panel.min.css` (selectable as "1Panel (Blue)" in Theme Configuration)
 
-Vendored runtime assets live next to the skin: Vue `3.5.13`, Vuetify `3.7.6` and Material Design Icons `7.4.47`. No CDN access is required at runtime.
+Vendored runtime assets live next to the skin: Vue `3.5.47`, Vuetify `3.13.8` and Material Design Icons `7.4.47`. No CDN access is required at runtime.
 
 ### Install
 
