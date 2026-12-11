@@ -348,7 +348,7 @@ sub embed_header
 
         embed_background();
         embed_styles();
-    embed_1panel_css();
+        embed_1panel_css();
 
         if ($args[2]) {
             foreach my $js (@theme_bundle_js) {
@@ -411,7 +411,7 @@ sub embed_header
 
         embed_background();
         embed_styles();
-    embed_1panel_css();
+        embed_1panel_css();
 
         if ($args[2]) {
             foreach my $js (@theme_bundle_js) {
