@@ -57,6 +57,20 @@ python3 -m http.server 12000
 
 > The upstream theme is unchanged apart from these additive hooks, so Authentic Theme updates can be merged as usual.
 
+### Testing and releases
+
+```sh
+npm test          # or: node tests/run-tests.mjs
+```
+
+The test pack is zero-dependency and currently runs **21 checks**: required files and vendored assets, Perl/JavaScript syntax, theme metadata and Authentic Theme wiring, CSS tokens/motion/dark mode, no Vuetify reset leakage, Shadow DOM isolation, offline-only assets, preview asset resolution and script order, accessibility, secret scanning, license attribution and semantic-release configuration. `tests/recommendations.md` lists the full recommendation checklist (automated and manual).
+
+Releases are automated with [semantic-release](https://github.com/semantic-release/semantic-release) on `master`:
+
+* **CI** — `.github/workflows/ci.yml` runs the test pack on pushes and pull requests.
+* **Release** — `.github/workflows/release.yml` runs semantic-release, regenerates `RELEASE_NOTES.md`, updates `theme.info` and `package.json` via `scripts/sync-theme-version.mjs`, and creates a GitHub release.
+* Use Conventional Commits (`feat:`, `fix:`, `chore:`, …). A baseline tag `v26.80.0` is already in place.
+
 ## About
 **Authentic Theme** is modern, ultrafast single-page application for [Webmin/](https://github.com/webmin/webmin)[Usermin](https://github.com/webmin/usermin) that is made with _love_. Managing servers, operating systems and applications has never been so easy.
 

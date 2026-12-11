@@ -249,7 +249,7 @@
       template: [
         '<div class="at1p-dock-inner">',
         '  <transition name="at1p-menu">',
-        '    <v-card v-if="open" class="at1p-panel" width="430" elevation="16" rounded="xl">',
+        '    <v-card v-if="open" class="at1p-panel" width="430" elevation="16" rounded="xl" role="dialog" aria-label="Quick Launch">',
         '      <div class="at1p-panel-head">',
         '        <div class="at1p-panel-title">',
         '          <span class="at1p-dot"></span>',
@@ -262,7 +262,7 @@
         '      </div>',
         '      <div class="at1p-search">',
         '        <v-text-field ref="search" v-model="query" density="comfortable" variant="solo-filled"',
-        '          placeholder="Search modules…" prepend-inner-icon="mdi-magnify" hide-details clearable></v-text-field>',
+        '          placeholder="Search modules…" aria-label="Search Webmin modules" prepend-inner-icon="mdi-magnify" hide-details clearable></v-text-field>',
         '      </div>',
         '      <div v-if="!query" class="at1p-quick">',
         '        <span class="at1p-quick-label">Quick actions</span>',
@@ -290,7 +290,7 @@
         '      </div>',
         '    </v-card>',
         '  </transition>',
-        '  <v-btn class="at1p-fab" color="primary" size="large" elevation="10" icon @click="open = !open">',
+        '  <v-btn class="at1p-fab" color="primary" size="large" elevation="10" icon aria-label="Open Quick Launch" :aria-expanded="open ? \'true\' : \'false\'" @click="open = !open">',
         '    <v-icon size="24">mdi-view-dashboard-outline</v-icon>',
         '  </v-btn>',
         '</div>'

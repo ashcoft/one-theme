@@ -35,6 +35,8 @@ Keep upstream files otherwise untouched so `git merge upstream/master` stays cle
 ## Verify
 
 ```sh
+npm test                       # zero-dependency test pack (21 checks)
+node tests/run-tests.mjs       # same thing
 node --check unauthenticated/js/1panel/1panel.js
 perl -c authentic-init.pl
 perl -c tconfig-lib.pl
@@ -42,3 +44,23 @@ python3 -m http.server 12000   # open /preview/
 ```
 
 The preview is a static harness only; the real target is Webmin/Usermin.
+
+`tests/recommendations.md` is the recommended checklist (automated + manual).
+Keep the automated checks passing when changing the skin, the dock or the
+release configuration.
+
+## Release
+
+Semantic-release runs on `master` via `.github/workflows/release.yml`.
+
+* `.releaserc.json` — analyzer (Conventional Commits, patch fallback), notes,
+  `RELEASE_NOTES.md`, version sync, git commit and GitHub release.
+* `scripts/sync-theme-version.mjs` — updates `theme.info` and `package.json`
+  to the next version (Webmin's `theme_version()` accepts `x.y.z`).
+* Baseline tag `v26.80.0` is already pushed so the first release starts from
+  the theme's current version.
+* The release workflow needs `contents: write` (set in the workflow) and uses
+  the default `GITHUB_TOKEN`.
+
+Use Conventional Commit messages (`feat:`, `fix:`, `chore:`, …) for meaningful
+release notes; any untyped commit still produces a patch release.
