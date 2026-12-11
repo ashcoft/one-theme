@@ -251,6 +251,19 @@ check("1Panel palette file", () => {
   return "ok";
 });
 
+check("menus preserve upstream toggling", () => {
+  const css = read("unauthenticated/css/1panel/1panel.css");
+  assertIncludes(css, "#sidebar ul.sub > li > a", "submenu");
+  assertIncludes(css, ".dropdown-menu", "dropdowns");
+  assertIncludes(css, ".nav-tabs", "tabs");
+  assertNotIncludes(css, "#sidebar ul.sub {\n  display: none", "submenu hidden");
+  assertNotIncludes(css, ".dropdown-menu {\n  display: none", "dropdown hidden");
+  const js = read("unauthenticated/js/1panel/1panel.js");
+  assertIncludes(js, "open: false", "dock menu state");
+  assertIncludes(js, "onDocumentPointer", "dock outside click");
+  return "submenu + dropdown + tabs + dock";
+});
+
 /* ------------------------------------------------------------------ */
 /* 6. Vue / Vuetify dock                                               */
 /* ------------------------------------------------------------------ */

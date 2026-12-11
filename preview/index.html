@@ -164,6 +164,14 @@
       <li><a href="/filemin/"><i class="fa fa-fw fa-file-manager"></i> <span>File Manager</span></a></li>
       <li><a href="/init/"><i class="fa fa-fw fa-cogs"></i> <span>Bootup and Shutdown</span></a></li>
       <li><a href="/net/"><i class="fa fa-fw fa-globe"></i> <span>Network</span></a></li>
+      <li class="has-sub">
+        <a href="#services" data-has-sub-link><i class="fa fa-fw fa-cubes"></i> <span>Services</span></a>
+        <ul class="sub" style="display: none;">
+          <li><a href="#nginx"><i class="fa fa-fw fa-globe"></i> <span>nginx</span></a></li>
+          <li><a href="#mariadb"><i class="fa fa-fw fa-database"></i> <span>mariadb</span></a></li>
+          <li><a href="#sshd"><i class="fa fa-fw fa-lock"></i> <span>sshd</span></a></li>
+        </ul>
+      </li>
       <li><a href="/useradmin/"><i class="fa fa-fw fa-users"></i> <span>Users and Groups</span></a></li>
       <li><a href="/package-updates/"><i class="fa fa-fw fa-download"></i> <span>Package Updates</span></a></li>
       <li><a href="/mysql/"><i class="fa fa-fw fa-database"></i> <span>MariaDB Database</span></a></li>
@@ -277,6 +285,18 @@
     </div>
   </div>
 
+  <script>
+  document.querySelectorAll('#sidebar li.has-sub > a[data-has-sub-link]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var li = a.parentElement;
+      var sub = li.querySelector('ul.sub');
+      var isOpen = sub.style.display !== 'none';
+      sub.style.display = isOpen ? 'none' : 'block';
+      li.classList.toggle('active', !isOpen);
+    });
+  });
+  </script>
   <script src="../unauthenticated/js/1panel/vue.global.prod.js"></script>
   <script src="../unauthenticated/js/1panel/vuetify.min.js"></script>
   <script src="../unauthenticated/js/1panel/1panel.js"></script>

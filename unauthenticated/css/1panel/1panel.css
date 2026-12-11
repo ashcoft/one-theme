@@ -340,6 +340,9 @@ a:focus {
 }
 
 #sidebar ul.sub > li > a {
+  position: relative;
+  top: auto;
+  transform: none;
   display: flex !important;
   align-items: center;
   gap: 8px;
@@ -1262,3 +1265,33 @@ html[data-bgs="nightRider"] .at1p-panel {
 }
 
 
+
+/* ==========================================================================
+   16. Menu behaviour
+   ========================================================================== */
+
+/* Keep the upstream expand chevron centred in the taller 1Panel cards and
+   reserve room for it so labels never run underneath. */
+#sidebar ul.navigation > li.has-sub > a {
+  position: relative;
+  padding-right: 34px !important;
+}
+
+#sidebar ul.navigation > li.has-sub > a:after {
+  top: 50% !important;
+  right: 14px !important;
+  margin-top: -6px;
+  color: var(--p-text-secondary) !important;
+}
+
+#sidebar ul.navigation > li.has-sub > a:hover:after,
+#sidebar ul.navigation > li.has-sub.active > a:after,
+#sidebar ul.navigation > li.has-sub.sub_active > a:after {
+  color: var(--p-primary) !important;
+}
+
+
+/* The legacy Authentic bullet is redundant with the blue rail + active pill. */
+#sidebar ul.sub > li > a:before {
+  display: none !important;
+}
