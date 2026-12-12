@@ -63,7 +63,15 @@ function findBinary(candidates) {
   return null;
 }
 
-const PERL = findBinary(["/usr/bin/perl", "/usr/local/bin/perl", "/bin/perl"]);
+const PERL = findBinary([
+  "/usr/bin/perl",
+  "/usr/local/bin/perl",
+  "/bin/perl",
+  "/opt/homebrew/bin/perl",
+  "/opt/local/bin/perl",
+  process.env.HOME ? path.join(process.env.HOME, ".asdf/shims/perl") : null,
+  process.env.HOME ? path.join(process.env.HOME, ".plenv/shims/perl") : null
+].filter(Boolean));
 const TAR = findBinary(["/usr/bin/tar", "/bin/tar", "/usr/local/bin/tar"]);
 const SAFE_ENV = {
   ...process.env,
@@ -148,7 +156,7 @@ check("JavaScript syntax", () => {
 });
 
 check("Perl syntax", () => {
-  if (!PERL) return "skipped (perl not installed)";
+  if (!PERL) return "SKIPPED: perl not found (Perl syntax not verified)";
   for (const f of ["authentic-init.pl", "tconfig-lib.pl"]) {
     const r = spawnSync(PERL, ["-c", abs(f)], { encoding: "utf8", env: SAFE_ENV });
     assert(r.status === 0, `${f}: ${(r.stderr || r.stdout).trim()}`);
@@ -443,7 +451,7 @@ check("version sync keeps theme.info and package.json aligned", () => {
 });
 
 check("Webmin theme package builds with expected contents", () => {
-  if (!TAR) return "skipped (tar not installed)";
+  if (!TAR) return "SKIPPED: tar not found (package contents not verified)";
   const outDir = path.join(root, "dist");
   fs.rmSync(outDir, { recursive: true, force: true });
   const build = spawnSync(process.execPath, ["scripts/build-theme-package.mjs", "0.0.0-test"], {
@@ -483,6 +491,7 @@ check("Webmin theme package builds with expected contents", () => {
   assertIncludes(script, "realpathSync", "external symlink guard");
   assertIncludes(script, 'relReal === ".."', "symlink parent check");
   assertIncludes(script, 'startsWith(".." + path.sep)', "symlink separator check");
+  assertIncludes(script, "excludeTopLevel.has(realTop)", "symlink target exclusion");
   assertIncludes(script, '"--", themeName', "tar operand guard");
   fs.rmSync(outDir, { recursive: true, force: true });
   return "theme.info + skin + Perl entrypoint";

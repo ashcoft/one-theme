@@ -23,8 +23,8 @@ function findBinary(candidates) {
   return null;
 }
 
-const TAR = findBinary(["/usr/bin/tar", "/bin/tar", "/usr/local/bin/tar"]);
-const GPG = findBinary(["/usr/bin/gpg", "/usr/local/bin/gpg", "/bin/gpg"]);
+const TAR = findBinary(["/usr/bin/tar", "/bin/tar", "/usr/local/bin/tar", "/opt/homebrew/bin/tar", "/opt/homebrew/bin/gtar", "/usr/local/bin/gtar", "/opt/local/bin/tar"]);
+const GPG = findBinary(["/usr/bin/gpg", "/usr/local/bin/gpg", "/bin/gpg", "/opt/homebrew/bin/gpg", "/opt/local/bin/gpg"]);
 const SAFE_ENV = {
   ...process.env,
   PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
@@ -110,6 +110,8 @@ try {
         const real = fs.realpathSync(src);
         const relReal = path.relative(root, real);
         if (!relReal || relReal === ".." || relReal.startsWith(".." + path.sep) || path.isAbsolute(relReal)) return false;
+        const realTop = relReal.split(path.sep)[0];
+        if (excludeTopLevel.has(realTop)) return false;
         return fs.statSync(real).isFile();
       } catch (e) {
         return false;
