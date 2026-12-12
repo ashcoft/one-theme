@@ -1,4 +1,4 @@
-# 1Panel Theme for Webmin — repository notes
+# One Theme for Webmin — repository notes
 
 This repository is a fork of [`webmin/authentic-theme`](https://github.com/webmin/authentic-theme)
 that adds a 1Panel-inspired skin and a Vue 3 + Vuetify 3 Quick Launch palette.
@@ -21,7 +21,7 @@ that adds a 1Panel-inspired skin and a Vue 3 + Vuetify 3 Quick Launch palette.
 
 * `authentic-init.pl` — `embed_1panel_css()` prints the page skin link; `embed_1panel_js()` prints the three deferred scripts. Called from `embed_header()` and the login head.
 * `authentic-init.pl` — `get_theme_color()` includes the `1panel` colour.
-* `tconfig-lib.pl` — `settings_get_select_navigation_color()` exposes **1Panel (Blue)**.
+* `tconfig-lib.pl` — `settings_get_select_navigation_color()` exposes **One Theme (Blue)**.
 * `theme.info` — `desc`/`longdesc` identify the fork.
 
 Keep upstream files otherwise untouched so `git merge upstream/master` stays clean.

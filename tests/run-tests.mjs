@@ -58,10 +58,25 @@ function assertNotIncludes(haystack, needle, label) {
   assert(!haystack.includes(needle), `${label || "value"} must not contain ${JSON.stringify(needle)}`);
 }
 
-function commandExists(cmd) {
-  const probe = spawnSync(cmd, ["--version"], { stdio: "ignore" });
-  return !probe.error && probe.status === 0;
+function findBinary(candidates) {
+  for (const p of candidates) if (fs.existsSync(p)) return p;
+  return null;
 }
+
+const PERL = findBinary([
+  "/usr/bin/perl",
+  "/usr/local/bin/perl",
+  "/bin/perl",
+  "/opt/homebrew/bin/perl",
+  "/opt/local/bin/perl",
+  process.env.HOME ? path.join(process.env.HOME, ".asdf/shims/perl") : null,
+  process.env.HOME ? path.join(process.env.HOME, ".plenv/shims/perl") : null
+].filter(Boolean));
+const TAR = findBinary(["/usr/bin/tar", "/bin/tar", "/usr/local/bin/tar"]);
+const SAFE_ENV = {
+  ...process.env,
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+};
 
 /* ------------------------------------------------------------------ */
 /* 1. Required files                                                   */
@@ -134,16 +149,16 @@ check("JavaScript syntax", () => {
     "tests/run-tests.mjs"
   ];
   for (const f of files) {
-    const r = spawnSync(process.execPath, ["--check", abs(f)], { encoding: "utf8" });
+    const r = spawnSync(process.execPath, ["--check", abs(f)], { encoding: "utf8", env: SAFE_ENV });
     assert(r.status === 0, `${f}: ${r.stderr.trim()}`);
   }
   return `${files.length} files`;
 });
 
 check("Perl syntax", () => {
-  if (!commandExists("perl")) return "skipped (perl not installed)";
+  if (!PERL) return "SKIPPED: perl not found (Perl syntax not verified)";
   for (const f of ["authentic-init.pl", "tconfig-lib.pl"]) {
-    const r = spawnSync("perl", ["-c", abs(f)], { encoding: "utf8" });
+    const r = spawnSync(PERL, ["-c", abs(f)], { encoding: "utf8", env: SAFE_ENV });
     assert(r.status === 0, `${f}: ${(r.stderr || r.stdout).trim()}`);
   }
   return "2 files";
@@ -155,7 +170,7 @@ check("Perl syntax", () => {
 
 check("theme.info metadata", () => {
   const info = read("theme.info");
-  assertIncludes(info, "desc=1Panel Theme", "theme.info");
+  assertIncludes(info, "desc=One Theme", "theme.info");
   assertIncludes(info, "bootstrap=3", "theme.info");
   assertIncludes(info, "spa=1", "theme.info");
   const version = (info.match(/^version=(.+)$/m) || [])[1];
@@ -196,7 +211,7 @@ check("Authentic Theme wiring", () => {
 check("Theme Configuration palette option", () => {
   const tconfig = read("tconfig-lib.pl");
   assertIncludes(tconfig, 'value="1panel"', "tconfig-lib.pl");
-  assertIncludes(tconfig, "1Panel (Blue)", "tconfig-lib.pl");
+  assertIncludes(tconfig, "One Theme (Blue)", "tconfig-lib.pl");
   return "registered";
 });
 
@@ -409,7 +424,7 @@ check("semantic-release configuration", () => {
   }
   assertIncludes(rc.plugins[3][1].prepareCmd, "sync-theme-version.mjs", "prepareCmd");
   assertIncludes(rc.plugins[3][1].prepareCmd, "build-theme-package.mjs", "prepareCmd");
-  assertIncludes(plugins, "dist/authentic-theme-*.wbt.gz*", "release assets");
+  assertIncludes(plugins, "dist/*.wbt.gz*", "release assets");
   assertIncludes(read(".github/workflows/release.yml"), "GPG_PRIVATE_KEY", "signing secret");
   assertNotIncludes(plugins, "conventionalcommits", "external preset (bundled angular is used)");
   assertIncludes(read(".github/workflows/release.yml"), "semantic-release", "release workflow");
@@ -436,24 +451,50 @@ check("version sync keeps theme.info and package.json aligned", () => {
 });
 
 check("Webmin theme package builds with expected contents", () => {
-  if (!commandExists("tar")) return "skipped (tar not installed)";
+  if (!TAR) return "SKIPPED: tar not found (package contents not verified)";
   const outDir = path.join(root, "dist");
   fs.rmSync(outDir, { recursive: true, force: true });
   const build = spawnSync(process.execPath, ["scripts/build-theme-package.mjs", "0.0.0-test"], {
     cwd: root,
-    encoding: "utf8"
+    encoding: "utf8",
+    env: SAFE_ENV
   });
   assert(build.status === 0, `${build.stdout || ""}\n${build.stderr || ""}`.trim());
-  const archive = path.join(outDir, "authentic-theme-0.0.0-test.wbt.gz");
+  const archive = path.join(outDir, "one-theme-0.0.0-test.wbt.gz");
   assert(fs.existsSync(archive), "archive was not created");
-  const list = spawnSync("tar", ["tzf", archive], { encoding: "utf8" });
+  const list = spawnSync(TAR, ["tzf", archive], { encoding: "utf8", env: SAFE_ENV });
   assert(list.status === 0, (list.stderr || "").trim());
-  assertIncludes(list.stdout, "authentic-theme/theme.info", "archive");
-  assertIncludes(list.stdout, "authentic-theme/authentic-init.pl", "archive");
-  assertIncludes(list.stdout, "authentic-theme/unauthenticated/css/1panel/1panel.css", "archive");
-  assertNotIncludes(list.stdout, "authentic-theme/.git/", "archive");
-  assertNotIncludes(list.stdout, "authentic-theme/tests/", "archive");
-  assertNotIncludes(list.stdout, "authentic-theme/package.json", "archive");
+  assertIncludes(list.stdout, "one-theme/theme.info", "archive");
+  assertIncludes(list.stdout, "one-theme/authentic-init.pl", "archive");
+  assertIncludes(list.stdout, "one-theme/unauthenticated/css/1panel/1panel.css", "archive");
+  assertNotIncludes(list.stdout, "one-theme/.git/", "archive");
+  assertNotIncludes(list.stdout, "one-theme/tests/", "archive");
+  assertNotIncludes(list.stdout, "one-theme/package.json", "archive");
+  const verbose = spawnSync(TAR, ["tvzf", archive], { encoding: "utf8", env: SAFE_ENV });
+  const worker = verbose.stdout.split("\n").find((l) => l.includes("one-theme/service-worker.js"));
+  assert(worker && !worker.trim().startsWith("l"), "service-worker.js must be a regular file, not a symlink");
+  for (const bad of ["..", ".", "-bad", ".hidden"]) {
+    const r = spawnSync(process.execPath, ["scripts/build-theme-package.mjs", "0.0.0-test"], {
+      cwd: root,
+      encoding: "utf8",
+      env: { ...SAFE_ENV, THEME_PACKAGE_DIR: bad }
+    });
+    assert(r.status !== 0, `invalid package directory ${bad} must fail`);
+  }
+  const badPackage = spawnSync(process.execPath, ["scripts/build-theme-package.mjs", "0.0.0-test"], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...SAFE_ENV, THEME_PACKAGE_NAME: ".." }
+  });
+  assert(badPackage.status !== 0, "invalid package name must fail");
+  const script = read("scripts/build-theme-package.mjs");
+  assertIncludes(script, "realpathSync", "external symlink guard");
+  assertIncludes(script, 'relReal === ".."', "symlink parent check");
+  assertIncludes(script, 'startsWith(".." + path.sep)', "symlink separator check");
+  assertIncludes(script, "excludeTopLevel.has(realTop)", "symlink target exclusion");
+  assertIncludes(script, "realRoot", "canonical repo root");
+  assertIncludes(script, "isDirectory()", "directory symlink support");
+  assertIncludes(script, '"--", themeName', "tar operand guard");
   fs.rmSync(outDir, { recursive: true, force: true });
   return "theme.info + skin + Perl entrypoint";
 });
