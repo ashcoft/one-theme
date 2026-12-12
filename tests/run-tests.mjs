@@ -481,6 +481,8 @@ check("Webmin theme package builds with expected contents", () => {
   assert(badPackage.status !== 0, "invalid package name must fail");
   const script = read("scripts/build-theme-package.mjs");
   assertIncludes(script, "realpathSync", "external symlink guard");
+  assertIncludes(script, 'relReal === ".."', "symlink parent check");
+  assertIncludes(script, 'startsWith(".." + path.sep)', "symlink separator check");
   assertIncludes(script, '"--", themeName', "tar operand guard");
   fs.rmSync(outDir, { recursive: true, force: true });
   return "theme.info + skin + Perl entrypoint";

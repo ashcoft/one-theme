@@ -109,7 +109,7 @@ try {
       try {
         const real = fs.realpathSync(src);
         const relReal = path.relative(root, real);
-        if (!relReal || relReal.startsWith("..") || path.isAbsolute(relReal)) return false;
+        if (!relReal || relReal === ".." || relReal.startsWith(".." + path.sep) || path.isAbsolute(relReal)) return false;
         return fs.statSync(real).isFile();
       } catch (e) {
         return false;
