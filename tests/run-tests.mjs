@@ -492,6 +492,8 @@ check("Webmin theme package builds with expected contents", () => {
   assertIncludes(script, 'relReal === ".."', "symlink parent check");
   assertIncludes(script, 'startsWith(".." + path.sep)', "symlink separator check");
   assertIncludes(script, "excludeTopLevel.has(realTop)", "symlink target exclusion");
+  assertIncludes(script, "realRoot", "canonical repo root");
+  assertIncludes(script, "isDirectory()", "directory symlink support");
   assertIncludes(script, '"--", themeName', "tar operand guard");
   fs.rmSync(outDir, { recursive: true, force: true });
   return "theme.info + skin + Perl entrypoint";

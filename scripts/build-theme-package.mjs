@@ -17,6 +17,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const realRoot = fs.realpathSync(root);
 
 function findBinary(candidates) {
   for (const candidate of candidates) if (fs.existsSync(candidate)) return candidate;
@@ -108,11 +109,12 @@ try {
       // Never dereference a symlink whose target escapes the repository.
       try {
         const real = fs.realpathSync(src);
-        const relReal = path.relative(root, real);
+        const relReal = path.relative(realRoot, real);
         if (!relReal || relReal === ".." || relReal.startsWith(".." + path.sep) || path.isAbsolute(relReal)) return false;
         const realTop = relReal.split(path.sep)[0];
         if (excludeTopLevel.has(realTop)) return false;
-        return fs.statSync(real).isFile();
+        const realStat = fs.statSync(real);
+        return realStat.isFile() || realStat.isDirectory();
       } catch (e) {
         return false;
       }
