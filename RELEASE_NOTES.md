@@ -1,5 +1,26 @@
 # Release notes
 
+# [26.81.0](https://github.com/ashcoft/one-theme/compare/v26.80.5...v26.81.0) (2026-12-12)
+
+
+### Bug Fixes
+
+* canonicalize repo root and allow directory symlinks ([4db615c](https://github.com/ashcoft/one-theme/commit/4db615c51ee7e663a73de8e0bdf5b1de78795624))
+* **css:** only tint the active Webmin switch icon ([8004946](https://github.com/ashcoft/one-theme/commit/8004946edfeb3530ef5dbd0fa5c1589971a511bf))
+* **css:** remove duplicate switch-mins rule ([07130eb](https://github.com/ashcoft/one-theme/commit/07130ebb41cb4eb95c5ad53903086bd0a3c7f5a4))
+* exclude symlink targets in excluded dirs; portable perl probe ([521f9b7](https://github.com/ashcoft/one-theme/commit/521f9b7aef5a9ab7bf1c92b51c06c98a07a6d02c))
+* harden package build against review findings ([3776064](https://github.com/ashcoft/one-theme/commit/3776064ccbcb1a7adbcd53352ac17dbcb422cb19))
+* issues found during live Webmin install ([6dce99e](https://github.com/ashcoft/one-theme/commit/6dce99ef496221aa01b239865858e65b03f06c68))
+* keep in-repo dot-dot symlink targets ([649876b](https://github.com/ashcoft/one-theme/commit/649876b6e3df97b02a868a6971fc667403758a0c))
+* re-apply One Theme metadata rename ([90d6c2c](https://github.com/ashcoft/one-theme/commit/90d6c2c32023c70b8675c95f1f2a10e9d37861d4))
+* resolve S4036 and dark switch contrast review findings ([80f80b4](https://github.com/ashcoft/one-theme/commit/80f80b48e0f4a9f835a8ec0fc7001b28fafa72a6))
+* use absolute tar with fixed PATH ([0057542](https://github.com/ashcoft/one-theme/commit/0057542f6d4b3b000a96c61ab0691ace5cc8a9c8))
+
+
+### Features
+
+* rename theme to One Theme / one-theme ([56551b0](https://github.com/ashcoft/one-theme/commit/56551b0ad2c46b08ec4b0c3034130d963d068e28))
+
 ## [26.80.5](https://github.com/ashcoft/one-theme/compare/v26.80.4...v26.80.5) (2026-12-11)
 
 ## [26.80.4](https://github.com/ashcoft/one-theme/compare/v26.80.3...v26.80.4) (2026-12-11)

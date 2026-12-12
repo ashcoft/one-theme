@@ -3,7 +3,7 @@ longdesc=One Theme — a modern 1Panel-inspired theme for Webmin/Usermin, forked
 bootstrap=3
 spa=1
 nomodcall=xnavigation=1
-version=26.80.5
+version=26.81.0
 mversion=0
 bversion=0
 webmin=1
