@@ -48,8 +48,8 @@ if (!TAR) {
 }
 
 const distDir = path.join(root, "dist");
-const themeName = process.env.THEME_PACKAGE_DIR || "authentic-theme";
-const packageName = process.env.THEME_PACKAGE_NAME || "authentic-theme";
+const themeName = process.env.THEME_PACKAGE_DIR || "one-theme";
+const packageName = process.env.THEME_PACKAGE_NAME || "one-theme";
 if (!/^[A-Za-z0-9._-]+$/.test(themeName) || !/^[A-Za-z0-9._-]+$/.test(packageName)) {
   console.error("invalid theme package directory name");
   process.exit(1);

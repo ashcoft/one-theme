@@ -1,4 +1,4 @@
-# 1Panel Theme for Webmin — repository notes
+# One Theme for Webmin — repository notes
 
 This repository is a fork of [`webmin/authentic-theme`](https://github.com/webmin/authentic-theme)
 that adds a 1Panel-inspired skin and a Vue 3 + Vuetify 3 Quick Launch palette.

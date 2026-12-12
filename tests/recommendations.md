@@ -87,7 +87,7 @@ requests (`.github/workflows/ci.yml`).
 - Open Quick Launch with the button and with `Ctrl/⌘ + K`; search a module and press Enter.
 - Collapse the sidebar and confirm the content reflows to full width.
 - Install on a real Webmin/Usermin instance and confirm:
-  - the theme appears as **1Panel Theme** in Webmin Configuration;
+  - the theme appears as **One Theme** in Webmin Configuration;
   - module pages render (File Manager, Terminal, Users, Network, Package Updates);
   - no console errors and no Bootstrap spacing regressions.
 - Check the login page in both light and dark modes.

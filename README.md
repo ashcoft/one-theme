@@ -7,7 +7,7 @@
 * [Donate![](https://authentic-theme.com/media/icons/heart-23x15.png)](https://github.com/webmin/authentic-theme#donate)
 * [License](#license)
 
-## 1Panel Theme
+## One Theme
 
 This fork of **Authentic Theme** re-skins Webmin/Usermin with the visual language of [1Panel](https://github.com/1Panel-dev/1Panel): a blue accent (`#005eeb`), a light "card menu" sidebar, white content cards with 12px radii, soft blue-tinted shadows and gentle motion. A **Vue 3 + Vuetify 3 Quick Launch** palette is layered on top as a progressive enhancement.
 
@@ -39,7 +39,7 @@ Vendored runtime assets live next to the skin: Vue `3.5.47`, Vuetify `3.13.8` an
    ```sh
    sudo cp -a . /usr/libexec/webmin/authentic-theme
    ```
-2. In Webmin open **Webmin Configuration → Webmin Themes**, select **1Panel Theme**, and save.
+2. In Webmin open **Webmin Configuration → Webmin Themes**, select **One Theme**, and save.
 3. Optionally set **Navigation color** to **1Panel (Blue)** in **Theme Configuration** (`tconfig.cgi`).
 
 ### Preview without Webmin

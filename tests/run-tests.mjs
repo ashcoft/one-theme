@@ -162,7 +162,7 @@ check("Perl syntax", () => {
 
 check("theme.info metadata", () => {
   const info = read("theme.info");
-  assertIncludes(info, "desc=1Panel Theme", "theme.info");
+  assertIncludes(info, "desc=One Theme", "theme.info");
   assertIncludes(info, "bootstrap=3", "theme.info");
   assertIncludes(info, "spa=1", "theme.info");
   const version = (info.match(/^version=(.+)$/m) || [])[1];
@@ -203,7 +203,7 @@ check("Authentic Theme wiring", () => {
 check("Theme Configuration palette option", () => {
   const tconfig = read("tconfig-lib.pl");
   assertIncludes(tconfig, 'value="1panel"', "tconfig-lib.pl");
-  assertIncludes(tconfig, "1Panel (Blue)", "tconfig-lib.pl");
+  assertIncludes(tconfig, "One Theme (Blue)", "tconfig-lib.pl");
   return "registered";
 });
 
@@ -416,7 +416,7 @@ check("semantic-release configuration", () => {
   }
   assertIncludes(rc.plugins[3][1].prepareCmd, "sync-theme-version.mjs", "prepareCmd");
   assertIncludes(rc.plugins[3][1].prepareCmd, "build-theme-package.mjs", "prepareCmd");
-  assertIncludes(plugins, "dist/authentic-theme-*.wbt.gz*", "release assets");
+  assertIncludes(plugins, "dist/one-theme-*.wbt.gz*", "release assets");
   assertIncludes(read(".github/workflows/release.yml"), "GPG_PRIVATE_KEY", "signing secret");
   assertNotIncludes(plugins, "conventionalcommits", "external preset (bundled angular is used)");
   assertIncludes(read(".github/workflows/release.yml"), "semantic-release", "release workflow");
@@ -452,18 +452,18 @@ check("Webmin theme package builds with expected contents", () => {
     env: SAFE_ENV
   });
   assert(build.status === 0, `${build.stdout || ""}\n${build.stderr || ""}`.trim());
-  const archive = path.join(outDir, "authentic-theme-0.0.0-test.wbt.gz");
+  const archive = path.join(outDir, "one-theme-0.0.0-test.wbt.gz");
   assert(fs.existsSync(archive), "archive was not created");
   const list = spawnSync(TAR, ["tzf", archive], { encoding: "utf8", env: SAFE_ENV });
   assert(list.status === 0, (list.stderr || "").trim());
-  assertIncludes(list.stdout, "authentic-theme/theme.info", "archive");
-  assertIncludes(list.stdout, "authentic-theme/authentic-init.pl", "archive");
-  assertIncludes(list.stdout, "authentic-theme/unauthenticated/css/1panel/1panel.css", "archive");
-  assertNotIncludes(list.stdout, "authentic-theme/.git/", "archive");
-  assertNotIncludes(list.stdout, "authentic-theme/tests/", "archive");
-  assertNotIncludes(list.stdout, "authentic-theme/package.json", "archive");
+  assertIncludes(list.stdout, "one-theme/theme.info", "archive");
+  assertIncludes(list.stdout, "one-theme/authentic-init.pl", "archive");
+  assertIncludes(list.stdout, "one-theme/unauthenticated/css/1panel/1panel.css", "archive");
+  assertNotIncludes(list.stdout, "one-theme/.git/", "archive");
+  assertNotIncludes(list.stdout, "one-theme/tests/", "archive");
+  assertNotIncludes(list.stdout, "one-theme/package.json", "archive");
   const verbose = spawnSync(TAR, ["tvzf", archive], { encoding: "utf8", env: SAFE_ENV });
-  const worker = verbose.stdout.split("\n").find((l) => l.includes("authentic-theme/service-worker.js"));
+  const worker = verbose.stdout.split("\n").find((l) => l.includes("one-theme/service-worker.js"));
   assert(worker && !worker.trim().startsWith("l"), "service-worker.js must be a regular file, not a symlink");
   fs.rmSync(outDir, { recursive: true, force: true });
   return "theme.info + skin + Perl entrypoint";
