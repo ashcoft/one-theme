@@ -1335,6 +1335,3 @@ html[data-bgs="nightRider"] #sidebar .switch-mins input:checked + label > span {
 }
 
 
-#sidebar .switch-mins label i.wbm-webmin {
-  color: var(--p-primary) !important;
-}
