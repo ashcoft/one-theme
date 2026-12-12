@@ -62,12 +62,12 @@
 ];
 
 function iconFor(el) {
-  if (!el) return "mdi-application-outline";
+  if (!el) return "mdi-file-document-outline";
   var cls = el.className || "";
   for (var i = 0; i < ICON_RULES.length; i++) {
     if (ICON_RULES[i][0].test(cls)) return ICON_RULES[i][1];
   }
-  return "mdi-application-outline";
+  return "mdi-file-document-outline";
 }
 
 function moduleFromLink(a) {
