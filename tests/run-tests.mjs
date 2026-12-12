@@ -416,7 +416,7 @@ check("semantic-release configuration", () => {
   }
   assertIncludes(rc.plugins[3][1].prepareCmd, "sync-theme-version.mjs", "prepareCmd");
   assertIncludes(rc.plugins[3][1].prepareCmd, "build-theme-package.mjs", "prepareCmd");
-  assertIncludes(plugins, "dist/one-theme-*.wbt.gz*", "release assets");
+  assertIncludes(plugins, "dist/*.wbt.gz*", "release assets");
   assertIncludes(read(".github/workflows/release.yml"), "GPG_PRIVATE_KEY", "signing secret");
   assertNotIncludes(plugins, "conventionalcommits", "external preset (bundled angular is used)");
   assertIncludes(read(".github/workflows/release.yml"), "semantic-release", "release workflow");
@@ -465,6 +465,23 @@ check("Webmin theme package builds with expected contents", () => {
   const verbose = spawnSync(TAR, ["tvzf", archive], { encoding: "utf8", env: SAFE_ENV });
   const worker = verbose.stdout.split("\n").find((l) => l.includes("one-theme/service-worker.js"));
   assert(worker && !worker.trim().startsWith("l"), "service-worker.js must be a regular file, not a symlink");
+  for (const bad of ["..", ".", "-bad", ".hidden"]) {
+    const r = spawnSync(process.execPath, ["scripts/build-theme-package.mjs", "0.0.0-test"], {
+      cwd: root,
+      encoding: "utf8",
+      env: { ...SAFE_ENV, THEME_PACKAGE_DIR: bad }
+    });
+    assert(r.status !== 0, `invalid package directory ${bad} must fail`);
+  }
+  const badPackage = spawnSync(process.execPath, ["scripts/build-theme-package.mjs", "0.0.0-test"], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...SAFE_ENV, THEME_PACKAGE_NAME: ".." }
+  });
+  assert(badPackage.status !== 0, "invalid package name must fail");
+  const script = read("scripts/build-theme-package.mjs");
+  assertIncludes(script, "realpathSync", "external symlink guard");
+  assertIncludes(script, '"--", themeName', "tar operand guard");
   fs.rmSync(outDir, { recursive: true, force: true });
   return "theme.info + skin + Perl entrypoint";
 });

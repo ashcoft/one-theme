@@ -29,7 +29,7 @@ This fork of **Authentic Theme** re-skins Webmin/Usermin with the visual languag
   * searches every module rendered in the sidebar, keeps recent modules in `localStorage`
   * quick-action chips, live clock, ripple and expand transitions
   * rendered inside a **Shadow DOM** so Vuetify's global CSS reset cannot disturb Webmin's Bootstrap layout
-* **1Panel palette entry** — `unauthenticated/css/palettes/1panel.min.css` (selectable as "1Panel (Blue)" in Theme Configuration)
+* **One Theme palette entry** — `unauthenticated/css/palettes/1panel.min.css` (selectable as "One Theme (Blue)" in Theme Configuration)
 
 Vendored runtime assets live next to the skin: Vue `3.5.47`, Vuetify `3.13.8` and Material Design Icons `7.4.47`. No CDN access is required at runtime.
 
@@ -40,7 +40,7 @@ Vendored runtime assets live next to the skin: Vue `3.5.47`, Vuetify `3.13.8` an
    sudo cp -a . /usr/libexec/webmin/authentic-theme
    ```
 2. In Webmin open **Webmin Configuration → Webmin Themes**, select **One Theme**, and save.
-3. Optionally set **Navigation color** to **1Panel (Blue)** in **Theme Configuration** (`tconfig.cgi`).
+3. Optionally set **Navigation color** to **One Theme (Blue)** in **Theme Configuration** (`tconfig.cgi`).
 
 ### Preview without Webmin
 

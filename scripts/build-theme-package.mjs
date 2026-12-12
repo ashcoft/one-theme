@@ -50,7 +50,10 @@ if (!TAR) {
 const distDir = path.join(root, "dist");
 const themeName = process.env.THEME_PACKAGE_DIR || "one-theme";
 const packageName = process.env.THEME_PACKAGE_NAME || "one-theme";
-if (!/^[A-Za-z0-9._-]+$/.test(themeName) || !/^[A-Za-z0-9._-]+$/.test(packageName)) {
+function isSafePackageName(name) {
+  return /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) && name !== "." && name !== "..";
+}
+if (!isSafePackageName(themeName) || !isSafePackageName(packageName)) {
   console.error("invalid theme package directory name");
   process.exit(1);
 }
@@ -94,11 +97,27 @@ try {
       const rel = path.relative(root, src);
       if (!rel) return true;
       const top = rel.split(path.sep)[0];
-      return !excludeTopLevel.has(top);
+      if (excludeTopLevel.has(top)) return false;
+      let lstat;
+      try {
+        lstat = fs.lstatSync(src);
+      } catch (e) {
+        return false;
+      }
+      if (!lstat.isSymbolicLink()) return true;
+      // Never dereference a symlink whose target escapes the repository.
+      try {
+        const real = fs.realpathSync(src);
+        const relReal = path.relative(root, real);
+        if (!relReal || relReal.startsWith("..") || path.isAbsolute(relReal)) return false;
+        return fs.statSync(real).isFile();
+      } catch (e) {
+        return false;
+      }
     }
   });
 
-  execFileSync(TAR, ["-czf", archive, "-C", stageRoot, themeName], {
+  execFileSync(TAR, ["-czf", archive, "-C", stageRoot, "--", themeName], {
     stdio: "inherit",
     env: SAFE_ENV
   });

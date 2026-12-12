@@ -30,7 +30,7 @@ requests (`.github/workflows/ci.yml`).
 | `1panel.js`, the version script and the test runner parse | Syntax errors stop the dock from mounting | automated: *JavaScript syntax* |
 | `theme.info` keeps `desc`, `bootstrap=3`, `spa=1` and a semver-ish version | Webmin uses these fields to load and cache the theme | automated: *theme.info metadata* |
 | `embed_1panel_css` / `embed_1panel_js` are defined and called; the palette is registered | The skin must actually load | automated: *Authentic Theme wiring* |
-| “1Panel (Blue)” is selectable in Theme Configuration | The palette entry must be reachable | automated: *Theme Configuration palette option* |
+| “One Theme (Blue)” is selectable in Theme Configuration | The palette entry must be reachable | automated: *Theme Configuration palette option* |
 | Preview loads Vue before Vuetify before the dock | Reversed order breaks the dock | automated: *preview script order* |
 
 ## 3. Isolation — do not break upstream

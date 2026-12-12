@@ -88,7 +88,7 @@
       {
         "assets": [
           {
-            "path": "dist/one-theme-*.wbt.gz*",
+            "path": "dist/*.wbt.gz*",
             "label": "Webmin theme package"
           }
         ]
