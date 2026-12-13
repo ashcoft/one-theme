@@ -1,5 +1,12 @@
 # Release notes
 
+## [26.81.1](https://github.com/ashcoft/one-theme/compare/v26.81.0...v26.81.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* keep bulk-action submit buttons working ([#3](https://github.com/ashcoft/one-theme/issues/3)) ([672f483](https://github.com/ashcoft/one-theme/commit/672f483e0324b407d48f81305223bcdb018bd28d))
+
 # [26.81.0](https://github.com/ashcoft/one-theme/compare/v26.80.5...v26.81.0) (2026-12-12)
 
 
