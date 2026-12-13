@@ -402,14 +402,6 @@ function navigateTo(href) {
 
       window.setTimeout(function () {
         if (submitted) return; /* the core handler already submitted */
-        var action = form.querySelector('select[name="action"]');
-        if (action && action.value === "delete") {
-          var picked = form.querySelectorAll('input[name="d"]:checked');
-          if (picked.length &&
-              !window.confirm("Delete the selected item(s)? This cannot be undone.")) {
-            return;
-          }
-        }
         try {
           if (form.requestSubmit) form.requestSubmit();
           else form.submit();
