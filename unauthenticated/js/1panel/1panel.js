@@ -375,11 +375,56 @@ function navigateTo(href) {
   }
 
   /* ------------------------------------------------------------------ */
+  /* Bulk-action fallback                                                */
+  /* ------------------------------------------------------------------ */
+
+  /*
+   * Webmin renders bulk actions (tick rows, pick "Delete", press "Update
+   * Servers") as a button[type=button] that the core theme submits through a
+   * delegated click handler. When that handler does not run — another script
+   * throwing first, or the button being re-rendered after a pjax update — the
+   * button does nothing and the action silently never happens.
+   *
+   * Keep those forms usable, and ask before a destructive action.
+   */
+  function installBulkActionFallback() {
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest &&
+        event.target.closest('button.ui_form_end_submit[type="button"]');
+      if (!button || button.disabled) return;
+      var form = button.form || button.closest("form");
+      if (!form || !form.querySelector('select[name="action"]')) return;
+
+      var submitted = false;
+      form.addEventListener("submit", function () {
+        submitted = true;
+      }, { once: true });
+
+      window.setTimeout(function () {
+        if (submitted) return; /* the core handler already submitted */
+        var action = form.querySelector('select[name="action"]');
+        if (action && action.value === "delete") {
+          var picked = form.querySelectorAll('input[name="d"]:checked');
+          if (picked.length &&
+              !window.confirm("Delete the selected item(s)? This cannot be undone.")) {
+            return;
+          }
+        }
+        try {
+          if (form.requestSubmit) form.requestSubmit();
+          else form.submit();
+        } catch (e) { /* nothing else we can do */ }
+      }, 60);
+    }, true);
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Boot                                                                */
   /* ------------------------------------------------------------------ */
 
   ready(function () {
     attachRipple();
+    installBulkActionFallback();
     if (isLoginPage()) return;
     /* Let Authentic Theme finish its first paint before adding the dock. */
     setTimeout(mountDock, 350);
