@@ -415,7 +415,7 @@ function navigateTo(href) {
       bar.id = "at1p-bulk-confirm";
       bar.style.cssText =
         "margin:10px 0;padding:10px 14px;border:1px solid #d9534f;" +
-        "border-radius:6px;background:#fdf2f2;display:none;" +
+        "border-radius:6px;background:#fdf2f2;color:#1f2937;display:none;" +
         "gap:12px;align-items:center;flex-wrap:wrap";
       var text = document.createElement("span");
       text.textContent = "Delete the selected item(s)? This cannot be undone.";
