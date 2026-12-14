@@ -436,7 +436,8 @@ function navigateTo(href) {
         var target = bar._at1pForm;
         bar.style.display = "none";
         bar._at1pForm = null;
-        if (target) submitForm(target);
+        /* A pjax swap can replace the form while the bar is open. */
+        if (target && target.isConnected !== false) submitForm(target);
       });
       bar.appendChild(text);
       bar.appendChild(yes);
