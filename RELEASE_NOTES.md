@@ -1,5 +1,12 @@
 # Release notes
 
+## [26.81.5](https://github.com/ashcoft/one-theme/compare/v26.81.4...v26.81.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* **file-manager:** deleting directories fails with "is a directory" ([#7](https://github.com/ashcoft/one-theme/issues/7)) ([f55468e](https://github.com/ashcoft/one-theme/commit/f55468e01aa97b4d5d6235c67effaea19704ed42))
+
 ## [26.81.4](https://github.com/ashcoft/one-theme/compare/v26.81.3...v26.81.4) (2026-12-14)
 
 
