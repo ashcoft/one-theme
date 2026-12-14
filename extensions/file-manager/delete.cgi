@@ -139,9 +139,9 @@ foreach my $name (@entries_list) {
 			# then fall back to a recursive delete so Remove works for directories.
 			$moved = rename($file, $target);
 			if (!$moved) {
-				my $rm_err;
-				eval { remove_tree($file, { error => \$rm_err }) };
-				$moved = (!$@ && !-e $file) ? 1 : 0;
+				# rename() fails across mount points; rmtree() removes in place.
+				eval { rmtree($file); };
+				$moved = (-e $file || -l $file) ? 0 : 1;
 				}
 			}
 		else {
