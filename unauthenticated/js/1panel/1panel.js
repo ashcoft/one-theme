@@ -388,7 +388,6 @@ function navigateTo(href) {
    * Keep those forms usable, and ask before a destructive action.
    */
   function submitForm(form) {
-    form.dataset.at1pSubmitting = "1";
     try {
       if (form.requestSubmit) form.requestSubmit();
       else form.submit();
@@ -405,6 +404,9 @@ function navigateTo(href) {
    * Inline confirmation for destructive bulk actions. A modal would be hidden
    * by content blockers and window.confirm can be silenced by the browser, so
    * the prompt is part of the page itself.
+   *
+   * The bar is a singleton, so it remembers which form it is confirming
+   * instead of closing over the first form it ever saw.
    */
   function showBulkConfirm(form) {
     var bar = document.getElementById("at1p-bulk-confirm");
@@ -426,15 +428,23 @@ function navigateTo(href) {
       no.type = "button";
       no.className = "btn";
       no.textContent = "Cancel";
-      no.addEventListener("click", function () { bar.style.display = "none"; });
-      yes.addEventListener("click", function () {
+      no.addEventListener("click", function () {
         bar.style.display = "none";
-        submitForm(form);
+        bar._at1pForm = null;
+      });
+      yes.addEventListener("click", function () {
+        var target = bar._at1pForm;
+        bar.style.display = "none";
+        bar._at1pForm = null;
+        if (target) submitForm(target);
       });
       bar.appendChild(text);
       bar.appendChild(yes);
       bar.appendChild(no);
-      if (form.parentNode) form.parentNode.insertBefore(bar, form);
+    }
+    bar._at1pForm = form;
+    if (bar.parentNode !== form.parentNode && form.parentNode) {
+      form.parentNode.insertBefore(bar, form);
     }
     bar.style.display = "flex";
     if (bar.scrollIntoView) bar.scrollIntoView({ block: "center" });
@@ -447,7 +457,6 @@ function navigateTo(href) {
       if (!button || button.disabled) return;
       var form = button.form || button.closest("form");
       if (!form || !form.querySelector('select[name="action"]')) return;
-      if (form.dataset.at1pSubmitting === "1") return;
 
       /* Destructive actions always go through the inline bar. */
       if (isDeleteForm(form)) {
@@ -464,6 +473,11 @@ function navigateTo(href) {
       }, { once: true });
       window.setTimeout(function () {
         if (submitted) return;
+        /* Never let the timer submit a delete without confirmation. */
+        if (isDeleteForm(form)) {
+          showBulkConfirm(form);
+          return;
+        }
         submitForm(form);
       }, 60);
     }, true);
