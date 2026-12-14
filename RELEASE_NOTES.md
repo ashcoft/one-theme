@@ -1,5 +1,12 @@
 # Release notes
 
+## [26.81.6](https://github.com/ashcoft/one-theme/compare/v26.81.5...v26.81.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* **file-manager:** use rmtree for directories that cannot be renamed ([#8](https://github.com/ashcoft/one-theme/issues/8)) ([a84fb94](https://github.com/ashcoft/one-theme/commit/a84fb943515f2d16aaf4f231f17e94a319c60aad))
+
 ## [26.81.5](https://github.com/ashcoft/one-theme/compare/v26.81.4...v26.81.5) (2026-12-14)
 
 
