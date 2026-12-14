@@ -1,5 +1,12 @@
 # Release notes
 
+## [26.81.4](https://github.com/ashcoft/one-theme/compare/v26.81.3...v26.81.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* **mobile:** let the sidebar drawer keep its own width ([#6](https://github.com/ashcoft/one-theme/issues/6)) ([1f146a4](https://github.com/ashcoft/one-theme/commit/1f146a493bd13d75a1f1c494ce23035206814f66))
+
 ## [26.81.3](https://github.com/ashcoft/one-theme/compare/v26.81.2...v26.81.3) (2026-12-14)
 
 
