@@ -387,6 +387,70 @@ function navigateTo(href) {
    *
    * Keep those forms usable, and ask before a destructive action.
    */
+  function submitForm(form) {
+    try {
+      if (form.requestSubmit) form.requestSubmit();
+      else form.submit();
+    } catch (e) { /* nothing else we can do */ }
+  }
+
+  function isDeleteForm(form) {
+    var action = form.querySelector('select[name="action"]');
+    return !!action && action.value === "delete" &&
+      form.querySelectorAll('input[name="d"]:checked').length > 0;
+  }
+
+  /*
+   * Inline confirmation for destructive bulk actions. A modal would be hidden
+   * by content blockers and window.confirm can be silenced by the browser, so
+   * the prompt is part of the page itself.
+   *
+   * The bar is a singleton, so it remembers which form it is confirming
+   * instead of closing over the first form it ever saw.
+   */
+  function showBulkConfirm(form) {
+    var bar = document.getElementById("at1p-bulk-confirm");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "at1p-bulk-confirm";
+      bar.style.cssText =
+        "margin:10px 0;padding:10px 14px;border:1px solid #d9534f;" +
+        "border-radius:6px;background:#fdf2f2;display:none;" +
+        "gap:12px;align-items:center;flex-wrap:wrap";
+      var text = document.createElement("span");
+      text.textContent = "Delete the selected item(s)? This cannot be undone.";
+      text.style.fontWeight = "600";
+      var yes = document.createElement("button");
+      yes.type = "button";
+      yes.className = "btn btn-danger";
+      yes.textContent = "Delete";
+      var no = document.createElement("button");
+      no.type = "button";
+      no.className = "btn";
+      no.textContent = "Cancel";
+      no.addEventListener("click", function () {
+        bar.style.display = "none";
+        bar._at1pForm = null;
+      });
+      yes.addEventListener("click", function () {
+        var target = bar._at1pForm;
+        bar.style.display = "none";
+        bar._at1pForm = null;
+        /* A pjax swap can replace the form while the bar is open. */
+        if (target && target.isConnected !== false) submitForm(target);
+      });
+      bar.appendChild(text);
+      bar.appendChild(yes);
+      bar.appendChild(no);
+    }
+    bar._at1pForm = form;
+    if (bar.parentNode !== form.parentNode && form.parentNode) {
+      form.parentNode.insertBefore(bar, form);
+    }
+    bar.style.display = "flex";
+    if (bar.scrollIntoView) bar.scrollIntoView({ block: "center" });
+  }
+
   function installBulkActionFallback() {
     document.addEventListener("click", function (event) {
       var button = event.target.closest &&
@@ -395,25 +459,27 @@ function navigateTo(href) {
       var form = button.form || button.closest("form");
       if (!form || !form.querySelector('select[name="action"]')) return;
 
+      /* Destructive actions always go through the inline bar. */
+      if (isDeleteForm(form)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        showBulkConfirm(form);
+        return;
+      }
+
+      /* Otherwise only step in when the core handler did not submit. */
       var submitted = false;
       form.addEventListener("submit", function () {
         submitted = true;
       }, { once: true });
-
       window.setTimeout(function () {
-        if (submitted) return; /* the core handler already submitted */
-        var action = form.querySelector('select[name="action"]');
-        if (action && action.value === "delete") {
-          var picked = form.querySelectorAll('input[name="d"]:checked');
-          if (picked.length &&
-              !window.confirm("Delete the selected item(s)? This cannot be undone.")) {
-            return;
-          }
+        if (submitted) return;
+        /* Never let the timer submit a delete without confirmation. */
+        if (isDeleteForm(form)) {
+          showBulkConfirm(form);
+          return;
         }
-        try {
-          if (form.requestSubmit) form.requestSubmit();
-          else form.submit();
-        } catch (e) { /* nothing else we can do */ }
+        submitForm(form);
       }, 60);
     }, true);
   }
