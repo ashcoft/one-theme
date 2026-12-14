@@ -1,5 +1,12 @@
 # Release notes
 
+## [26.81.3](https://github.com/ashcoft/one-theme/compare/v26.81.2...v26.81.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* keep the bulk-confirm bar readable in dark themes ([#5](https://github.com/ashcoft/one-theme/issues/5)) ([6cc55b8](https://github.com/ashcoft/one-theme/commit/6cc55b8417af717242bd6ec496ce9b0f5264ad56))
+
 ## [26.81.2](https://github.com/ashcoft/one-theme/compare/v26.81.1...v26.81.2) (2026-12-14)
 
 ## [26.81.1](https://github.com/ashcoft/one-theme/compare/v26.81.0...v26.81.1) (2026-12-13)
