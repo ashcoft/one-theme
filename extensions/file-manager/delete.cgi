@@ -132,7 +132,22 @@ foreach my $name (@entries_list) {
 			(my $target_dir = $target) =~ s!/[^/]+$!!;
 			&$mkpath_($target_dir) if (!-d $target_dir);
 			}
-		if (!move($file, $target)) {
+		my $moved = 0;
+		if (-d $file && !-l $file) {
+			# File::Copy::move() cannot move a directory across filesystems and
+			# rename() will not replace an existing directory. Try a plain rename,
+			# then fall back to a recursive delete so Remove works for directories.
+			$moved = rename($file, $target);
+			if (!$moved) {
+				my $rm_err;
+				eval { remove_tree($file, { error => \$rm_err }) };
+				$moved = (!$@ && !-e $file) ? 1 : 0;
+				}
+			}
+		else {
+			$moved = move($file, $target);
+			}
+		if (!$moved) {
 			$errors{$name_} = lc($text{'error_delete'}.lc(" - $!"));
 			}
 		else {
