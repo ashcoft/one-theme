@@ -524,3 +524,26 @@ function navigateTo(href) {
     if (dialog && dialog.scrollIntoView) dialog.scrollIntoView({ block: "center" });
   });
 })(50);
+
+
+/* File Manager: keep the toolbar (breadcrumb + actions) visible while the file
+   list scrolls, the way a desktop file manager does. */
+(function () {
+  function build() {
+    var body = document.querySelector('#content > .container-fluid[data-dcontainer] > .panel.panel-default > .panel-body');
+    if (!body || body.querySelector('.fm-sticky-bar')) return;
+    var crumb = body.querySelector('ol.breadcrumb');
+    var actions = body.querySelector('div.btn-group.pull-right');
+    if (!crumb || !actions) return;
+    var bar = document.createElement('div');
+    bar.className = 'fm-sticky-bar';
+    body.insertBefore(bar, body.firstChild);
+    bar.appendChild(crumb);
+    bar.appendChild(actions);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
+  }
+})();
