@@ -497,30 +497,48 @@ function navigateTo(href) {
   });
 })();
 
-/* 1panel.js is loaded before bundle.min.js, so jQuery does not exist yet.
-   Defer until window load, when both jQuery and the module scripts are in. */
+/* 1panel.js is emitted before bundle.min.js, so jQuery only exists at window
+   load. The delete interception below is plain DOM and independent of that. */
 window.addEventListener("load", function () {
   var $ = window.jQuery;
-  if (!$) return;
 
   /* Module dialogs render inside .container-fluid, so the body-level
      .modal-backdrop painted over them: visible, but not clickable. */
-  $(document).on("show.bs.modal", ".modal", function () {
-    if (this.parentNode !== document.body) document.body.appendChild(this);
-    this.style.zIndex = "2147483000";
-  });
+  if ($) {
+    $(document).on("show.bs.modal", ".modal", function () {
+      if (this.parentNode !== document.body) document.body.appendChild(this);
+      this.style.zIndex = "2147483000";
+    });
+  }
 
   /* This Webmin build renders no #list_form, so the module's removeSelected()
-     submitted nothing. delete.cgi wants NUL-separated names plus the path. */
-  if (document.getElementById("list_form")) return;
-  window.removeSelected = function () {
-    var names = $(".ui_checked_checkbox input[type='checkbox']:checked").map(function () {
-      return this.value;
-    }).get();
+     submitted nothing. Catch the click in the capture phase and post the ticked
+     names to delete.cgi, which splits them on NUL. */
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest && e.target.closest('button[onclick="removeSelected()"]');
+    if (!btn || document.getElementById("list_form")) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    var names = [];
+    var boxes = document.querySelectorAll(".ui_checked_checkbox input[type='checkbox']:checked");
+    for (var i = 0; i < boxes.length; i++) names.push(boxes[i].value);
     if (!names.length) return;
-    var form = $("<form method='post' action='delete.cgi' style='display:none'></form>");
-    form.append($("<input type='hidden' name='path'>").val($("#path").val() || "/"));
-    form.append($("<input type='hidden' name='name'>").val(names.join("\u0000")));
-    form.appendTo("body").trigger("submit");
-  };
+
+    var pathInput = document.getElementById("path");
+    var form = document.createElement("form");
+    form.method = "post";
+    form.action = "delete.cgi";
+    form.style.display = "none";
+    var pairs = [["path", pathInput ? pathInput.value : "/"], ["name", names.join("\u0000")]];
+    for (var j = 0; j < pairs.length; j++) {
+      var input = document.createElement("input");
+      input.type = "hidden";
+      input.name = pairs[j][0];
+      input.value = pairs[j][1];
+      form.appendChild(input);
+    }
+    document.body.appendChild(form);
+    form.submit();
+  }, true);
 });
