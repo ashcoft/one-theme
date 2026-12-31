@@ -1343,3 +1343,12 @@ html[data-bgs="nightRider"] #sidebar .switch-mins input:checked + label > span {
 }
 
 
+
+
+/* one-theme dialog fix: keep confirmation dialogs above the panel chrome.
+   Vuetify overlays default to z-index 2000 while the theme's own panels use
+   10000+, so a dialog mounts and is immediately covered. */
+.modal { z-index: 2147483000 !important; }
+.modal-backdrop { z-index: 2147482990 !important; }
+.modal-dialog { z-index: 2147483000 !important; }
+.v-overlay, .v-overlay-container, .v-dialog, .v-overlay__scrim { z-index: 2147483000 !important; }

@@ -496,3 +496,29 @@ function navigateTo(href) {
     setTimeout(mountDock, 350);
   });
 })();
+
+
+/* Dialogs must escape the panel's stacking context. Module dialogs such as the
+   File Manager's #removeDialog are rendered inside .container-fluid, so the
+   body-level .modal-backdrop painted over them: visible, but not clickable. */
+jQuery(document).on("show.bs.modal", ".modal", function () {
+  if (this.parentNode !== document.body) document.body.appendChild(this);
+  this.style.zIndex = "2147483000";
+});
+
+/* File Manager on this Webmin build has no #list_form, so the module's
+   removeSelected() submitted nothing and "Remove Selected" was a no-op.
+   delete.cgi wants NUL-separated names plus the current path. */
+jQuery(function () {
+  if (document.getElementById("list_form")) return;
+  window.removeSelected = function () {
+    var names = jQuery(".ui_checked_checkbox input[type='checkbox']:checked").map(function () {
+      return this.value;
+    }).get();
+    if (!names.length) return;
+    var form = jQuery("<form method='post' action='delete.cgi' style='display:none'></form>");
+    form.append(jQuery("<input type='hidden' name='path'>").val(jQuery("#path").val() || "/"));
+    form.append(jQuery("<input type='hidden' name='name'>").val(names.join("\u0000")));
+    form.appendTo("body").trigger("submit");
+  };
+});
