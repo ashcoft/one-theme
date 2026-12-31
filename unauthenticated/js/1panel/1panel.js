@@ -496,3 +496,31 @@ function navigateTo(href) {
     setTimeout(mountDock, 350);
   });
 })();
+
+/* The File Manager extension binds its delete handler with
+   $(container).on("click", "#removeDialog button._at_filemanager_delete_submit"),
+   so #removeDialog must stay inside the container: moving it to <body> silently
+   kills deletion. Instead bring the backdrop into the same stacking context and
+   keep it below the dialog. */
+(function waitForJQuery(tries) {
+  if (!window.jQuery) {
+    if (tries > 0) setTimeout(function () { waitForJQuery(tries - 1); }, 200);
+    return;
+  }
+  var $ = window.jQuery;
+  $(document).on("shown.bs.modal", ".modal", function () {
+    if (!this.parentNode) return;
+    this.style.zIndex = "2147483000";
+    var backdrops = document.querySelectorAll(".modal-backdrop");
+    for (var i = 0; i < backdrops.length; i++) {
+      if (backdrops[i].parentNode !== this.parentNode) {
+        this.parentNode.insertBefore(backdrops[i], this);
+      }
+      backdrops[i].style.zIndex = "2147482900";
+    }
+    /* The dialog renders at the top of the page container, so a scrolled page
+       hides it. Bootstrap locks body scrolling, so bring it into view here. */
+    var dialog = this.querySelector(".modal-dialog");
+    if (dialog && dialog.scrollIntoView) dialog.scrollIntoView({ block: "center" });
+  });
+})(50);
